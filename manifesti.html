@@ -5,6 +5,11 @@
 <title>Manifesti | E Ardhmja e Përbashkët</title>
 <meta name="description" content="Manifesti qytetar i E Ardhmja e Përbashkët: toka, jeta, dinjiteti dhe e ardhmja jonë e përbashkët.">
 <meta name="theme-color" content="#14251f">
+<meta property="og:type" content="website">
+<meta property="og:title" content="E Ardhmja e Përbashkët — Manifesti">
+<meta property="og:description" content="Toka jonë. Jeta jonë. E ardhmja jonë. Lexo dhe ndaj manifestin qytetar.">
+<meta property="og:url" content="https://eardhmjaeperbashket.github.io/manifesti.html">
+<meta name="twitter:card" content="summary">
 <link rel="icon" type="image/png" href="simboli-e-ardhmja.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -30,5 +35,44 @@
 <section class="mt-20 border-y-2 border-forest py-10 lg:py-14"><p class="eyebrow text-xs font-bold uppercase text-rust">THIRRJE PËR BASHKIM</p><h2 class="display text-3xl lg:text-5xl font-extrabold leading-tight mt-5 max-w-4xl">Nuk kërkojmë privilegje. Kërkojmë të drejtën për të jetuar me dinjitet, për të ditur të vërtetën dhe për të pasur një të ardhme.</h2><p class="mt-7 text-lg text-forest/70 max-w-3xl">Ftojmë banorët, punonjësit, të rinjtë, profesionistët, ekspertët dhe organizatat të bëhen pjesë e kësaj nisme. Me ide, dokumente, përvojë, pyetje dhe punë të përbashkët. Sepse e ardhmja e këtyre territoreve nuk duhet të vendoset pa zërin e njerëzve që jetojnë këtu.</p></section>
 <section class="mt-12 bg-forest text-paper rounded-2xl p-8 lg:p-12"><p class="eyebrow text-xs font-bold text-leaf">E ARDHMJA ËSHTË E PËRBASHKËT</p><h2 class="display text-3xl lg:text-4xl font-extrabold mt-4">Toka jonë. Jeta jonë. E ardhmja jonë.</h2><p class="mt-5 text-paper/70">Nafta nxirret këtu. Përgjegjësia duhet të mbetet këtu.</p><a href="mailto:eardhmjaeperbashket@gmail.com?subject=Pjes%C3%ABmarrje%20n%C3%AB%20E%20Ardhmja%20e%20P%C3%ABrbashk%C3%ABt" class="inline-flex mt-7 bg-leaf text-forest px-6 py-3 rounded-full font-bold">Bëhu pjesë e nismës ↗</a></section>
 </div></main>
+
+<section id="share-manifesto" class="mt-14 border border-forest/15 rounded-2xl p-7 lg:p-9">
+  <p class="eyebrow text-xs font-bold uppercase text-rust">NDËRTOJE TË ARDHMEN SË BASHKU</p>
+  <h2 class="display text-2xl lg:text-3xl font-extrabold mt-3">Ndaje manifestin</h2>
+  <p class="mt-3 text-forest/70 max-w-2xl">Një e ardhme më e mirë fillon kur zëri ynë dëgjohet. Ndaje këtë manifest me të tjerët.</p>
+  <div class="mt-6 flex flex-wrap gap-3">
+    <button id="nativeShare" type="button" class="bg-forest text-paper px-5 py-3 rounded-full font-bold">Ndaje këtë faqe</button>
+    <a class="border border-forest/20 px-5 py-3 rounded-full font-semibold hover:bg-forest/5" target="_blank" rel="noopener noreferrer" href="https://wa.me/?text=E%20Ardhmja%20e%20P%C3%ABrbashk%C3%ABt%20%E2%80%94%20Manifesti%20%E2%80%94%20https%3A%2F%2Feardhmjaeperbashket.github.io%2Fmanifesti.html">WhatsApp</a>
+    <a class="border border-forest/20 px-5 py-3 rounded-full font-semibold hover:bg-forest/5" target="_blank" rel="noopener noreferrer" href="https://t.me/share/url?url=https%3A%2F%2Feardhmjaeperbashket.github.io%2Fmanifesti.html&text=E%20Ardhmja%20e%20P%C3%ABrbashk%C3%ABt%20%E2%80%94%20Manifesti">Telegram</a>
+    <a class="border border-forest/20 px-5 py-3 rounded-full font-semibold hover:bg-forest/5" target="_blank" rel="noopener noreferrer" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Feardhmjaeperbashket.github.io%2Fmanifesti.html">Facebook</a>
+    <a class="border border-forest/20 px-5 py-3 rounded-full font-semibold hover:bg-forest/5" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/sharing/share-offsite/?url=https%3A%2F%2Feardhmjaeperbashket.github.io%2Fmanifesti.html">LinkedIn</a>
+    <button id="copyShareLink" type="button" class="border border-forest/20 px-5 py-3 rounded-full font-semibold hover:bg-forest/5">Kopjo lidhjen</button>
+  </div>
+  <p id="shareStatus" class="mt-3 text-sm text-forest/65" role="status" aria-live="polite"></p>
+</section>
+<script>
+(() => {
+  const shareData = { title: "E Ardhmja e Përbashkët — Manifesti", text: "Një e ardhme më e mirë fillon kur zëri ynë dëgjohet. Ndaje këtë manifest me të tjerët.", url: "https://eardhmjaeperbashket.github.io/manifesti.html" };
+  const shareButton = document.getElementById('nativeShare');
+  const copyButton = document.getElementById('copyShareLink');
+  const status = document.getElementById('shareStatus');
+  shareButton.addEventListener('click', async () => {
+    if (navigator.share) {
+      try { await navigator.share(shareData); }
+      catch (error) { if (error.name !== 'AbortError') status.textContent = 'Sharing is unavailable right now.'; }
+    } else {
+      status.textContent = 'Use one of the social buttons or copy the link.';
+    }
+  });
+  copyButton.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(shareData.url);
+      status.textContent = "Lidhja u kopjua!";
+    } catch (error) {
+      status.textContent = "Kopjimi nuk u mbështet nga shfletuesi. Kopjo adresën nga shiriti i adresës.";
+    }
+  });
+})();
+</script>
 <footer class="bg-[#0d1915] text-paper/60 py-8"><div class="max-w-5xl mx-auto px-5 text-xs flex flex-col sm:flex-row justify-between gap-4"><span>E ARDHMJA E PËRBASHKËT · Nismë qytetare e pavarur dhe joformale.</span><a href="./" class="text-leaf">Kryefaqja ↗</a></div></footer>
 </body></html>
