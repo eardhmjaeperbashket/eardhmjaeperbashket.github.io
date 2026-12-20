@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="sq" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E Ardhmja e Përbashkët — Nismë Qytetare e Pavarur</title>
+  <meta name="description" content="Nismë qytetare e pavarur për mbrojtjen, dinjitetin dhe transparencën për banorët, punonjësit dhe të rinjtë e zonës Patos–Marinëz." />
+  <meta name="referrer" content="no-referrer" />
+  <meta property="og:title" content="E Ardhmja e Përbashkët — Nismë Qytetare e Pavarur" />
+  <meta property="og:description" content="Për një Patos–Marinëz më të drejtë, më të pastër, më të zhvilluar." />
+  <meta property="og:image" content="logo-e-ardhmja.png" />
+  <link rel="icon" type="image/png" href="simboli-e-ardhmja.png" />
+
+  <!-- Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            slatebrand: {
+              900: '#1E2D3D',
+              800: '#16222E',
+            },
+            sage: {
+              600: '#4A7C59',
+              700: '#3B6548',
+              50: '#F1F7F4',
+              100: '#DCECE4',
+            },
+            warmgold: {
+              500: '#D4A038',
+              600: '#B58526',
+              50: '#FCF7EC',
+              100: '#F6E8C8',
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F8FAFC] text-[#1E2D3D] font-sans antialiased selection:bg-sage-100 selection:text-sage-700">
+
+  <!-- ===================== NAVBAR ===================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <a href="#top" class="flex items-center gap-3 group min-w-0" aria-label="E Ardhmja e Përbashkët — Faqja kryesore">
+          <img src="simboli-e-ardhmja.png" alt="Logo E Ardhmja e Përbashkët" class="w-12 h-12 object-contain shrink-0" />
+          <span class="leading-tight min-w-0">
+            <span class="block text-sm sm:text-base font-bold text-[#1E2D3D] tracking-tight">E Ardhmja e Përbashkët</span>
+            <span class="block text-[11px] sm:text-xs text-sage-700 font-semibold">Nismë Qytetare e Pavarur</span>
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600" aria-label="Navigimi kryesor">
+          <a href="#kauzat" class="hover:text-[#1E2D3D] transition-colors">Shtyllat</a>
+          <a href="#arkivi" class="hover:text-[#1E2D3D] transition-colors">Arkivi</a>
+          <a href="#bashkohu" class="hover:text-[#1E2D3D] transition-colors">Bashkohu</a>
+          <a href="#kontakt" class="hover:text-[#1E2D3D] transition-colors">Kontakt</a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 hover:text-[#1E2D3D] focus:outline-none focus:ring-2 focus:ring-sage-600" aria-expanded="false" aria-label="Hap menynë">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Panel -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 bg-white">
+      <nav class="px-4 py-3 space-y-1 text-sm font-medium text-slate-700">
+        <a href="#kauzat" class="block px-3 py-2.5 rounded-lg hover:bg-sage-50 hover:text-sage-700">Shtyllat</a>
+        <a href="#arkivi" class="block px-3 py-2.5 rounded-lg hover:bg-sage-50 hover:text-sage-700">Arkivi</a>
+        <a href="#bashkohu" class="block px-3 py-2.5 rounded-lg hover:bg-sage-50 hover:text-sage-700">Bashkohu</a>
+        <a href="#kontakt" class="block px-3 py-2.5 rounded-lg hover:bg-sage-50 hover:text-sage-700">Kontakt</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- ===================== HERO SECTION ===================== -->
+    <section id="rreth-nesh" class="bg-white border-b border-slate-200">
+      <div class="h-1 w-full bg-[#1E2D3D] relative overflow-hidden">
+        <div class="h-full w-1/3 bg-[#4A7C59] inline-block"></div>
+        <div class="h-full w-1/6 bg-[#D4A038] inline-block -ml-1"></div>
+      </div>
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-14 sm:py-20">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+          <!-- Hero Text -->
+          <div class="lg:col-span-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sage-50 border border-sage-100 text-xs font-semibold text-sage-700 mb-6">
+              <span class="w-2 h-2 rounded-full bg-warmgold-500"></span>
+              Nismë Qytetare e Pavarur
+            </div>
+
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-[#1E2D3D] tracking-tight leading-tight mb-5">
+              E Ardhmja e Përbashkët
+            </h1>
+
+            <p class="text-base sm:text-lg text-slate-700 leading-relaxed mb-4 max-w-2xl">
+              „E Ardhmja e Përbashkët” është një nismë qytetare e pavarur që synon mbrojtjen, dinjitetin dhe transparencën për banorët, punonjësit dhe të rinjtë e zonës, me fokus të veçantë te territori naftëmbajtës Patos–Marinëz.
+            </p>
+
+            <p class="text-sm text-slate-600 mb-8">
+              <strong class="text-[#1E2D3D]">Fshatrat:</strong> Marinëz, Zharrëz, Sheqishte, Belinë, Kallm, Frashër, Kuman <span class="italic text-slate-500">(dhe komunitetet përreth)</span>.
+            </p>
+
+            <!-- CTA Buttons -->
+            <div class="flex flex-col sm:flex-row gap-3 mb-10">
+              <a href="#arkivi" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-[#1E2D3D] hover:bg-slatebrand-800 text-white text-sm font-semibold transition-colors">
+                Shiko Arkivin e Protokolleve
+              </a>
+              <a href="#bashkohu" class="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition-colors">
+                Bashkohu me ne
+              </a>
+            </div>
+
+            <!-- Quick Trust Stats Strip -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-6 border-t border-slate-200">
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-700">
+                <span class="w-2.5 h-2.5 rounded-full bg-sage-600 shrink-0"></span>
+                <span>Ligji 119/2014 <span class="text-slate-500 font-normal">(Informim)</span></span>
+              </div>
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-700">
+                <span class="w-2.5 h-2.5 rounded-full bg-warmgold-500 shrink-0"></span>
+                <span>Ligji 15/2019 <span class="text-slate-500 font-normal">(Punësim &amp; kuota)</span></span>
+              </div>
+              <div class="flex items-center gap-2.5 text-xs sm:text-sm font-medium text-slate-700">
+                <span class="w-2.5 h-2.5 rounded-full bg-[#1E2D3D] shrink-0"></span>
+                <span>Ligji 9887/2008 <span class="text-slate-500 font-normal">(Privatësia)</span></span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Simbolo senza testo duplicato -->
+          <div class="lg:col-span-4 flex justify-center lg:justify-end">
+            <figure class="w-full max-w-md bg-[#F8FAFC] border border-slate-200 rounded-2xl p-6 shadow-sm">
+              <img src="simboli-e-ardhmja.png" alt="Simboli i nismës E Ardhmja e Përbashkët: industria e naftës dhe komuniteti" class="w-full h-auto object-contain" loading="eager" />
+              <figcaption class="text-center text-xs sm:text-sm font-semibold text-sage-700 mt-4">Industri e përgjegjshme. Komunitet me të ardhme.</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KAUZAT DHE SHTYLLAT TONA ===================== -->
+    <section id="kauzat" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-10 max-w-2xl">
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Shtyllat e nismës</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#1E2D3D] tracking-tight mt-1">5 Kauzat Kryesore</h2>
+          <p class="text-sm sm:text-base text-slate-600 mt-2">
+            Të gjitha kërkesat tona mbështeten në kuadrin ligjor, inspektime të dokumentuara dhe interesin e përbashkët.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-sage-600/60 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center mb-4 font-bold text-sm">01</div>
+            <h3 class="text-base font-bold text-[#1E2D3D] mb-2">Ligji 15/2019 &amp; Punësimi</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Punësim lokal, kuotat e aftësisë së kufizuar (neni 20), Fondi Social, formimi profesional dhe siguria në punë.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-sage-600/60 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center mb-4 font-bold text-sm">02</div>
+            <h3 class="text-base font-bold text-[#1E2D3D] mb-2">Mjedisi &amp; Shëndeti</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Monitorim i ajrit, ujit dhe tokës, puset e braktisura, mbetjet dhe kompensime të drejta për dëmet.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-warmgold-500/70 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-warmgold-50 text-warmgold-600 flex items-center justify-center mb-4 font-bold text-sm">03</div>
+            <h3 class="text-base font-bold text-[#1E2D3D] mb-2">Transparenca &amp; Ligji 119/2014</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Kërkesa zyrtare për informacion, numra protokolli, përgjigje me shkrim dhe llogaridhënie për fondet publike.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-[#1E2D3D]/40 transition-colors">
+            <div class="w-11 h-11 rounded-xl bg-slate-100 text-[#1E2D3D] flex items-center justify-center mb-4 font-bold text-sm">04</div>
+            <h3 class="text-base font-bold text-[#1E2D3D] mb-2">Infrastruktura &amp; Shërbimet</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Shkollat, ngrohja dhe transporti, rrugët mes fshatrave, ndriçimi dhe shërbimet bazë shëndetësore.
+            </p>
+          </article>
+
+          <article class="bg-white rounded-2xl border border-slate-200 p-6 hover:border-sage-600/60 transition-colors md:col-span-2 lg:col-span-1">
+            <div class="w-11 h-11 rounded-xl bg-sage-50 text-sage-700 flex items-center justify-center mb-4 font-bold text-sm">05</div>
+            <h3 class="text-base font-bold text-[#1E2D3D] mb-2">Rinia &amp; Konsultimi Publik</h3>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              Mundësi zhvillimi për të rinjtë që duan të qëndrojnë dhe konsultim i hapur përpara vendimeve territoriale.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== ARKIVI I PROTOKOLLEVE ===================== -->
+    <section id="arkivi" class="py-14 sm:py-20 bg-white border-y border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-warmgold-600">Regjistër publik</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#1E2D3D] tracking-tight mt-1">Arkivi i Protokolleve</h2>
+            <p class="text-sm text-slate-600 mt-1">
+              Kërkoni, filtroni dhe verifikoni statusin e akteve zyrtare.
+            </p>
+          </div>
+          <div id="record-count" class="text-xs font-semibold text-slate-600 bg-[#F8FAFC] px-3.5 py-2 rounded-lg border border-slate-200 self-start md:self-auto">
+            Duke shfaqur 4 nga 4 regjistrime
+          </div>
+        </div>
+
+        <div class="mb-6 p-4 rounded-xl bg-warmgold-50 border border-warmgold-100 text-[#1E2D3D] text-xs sm:text-sm">
+          <strong>Shënim:</strong> Rreshtat e mëposhtëm janë <strong>Shembull</strong> (shabllon fillestar) dhe do të zëvendësohen me numra realë protokolli dhe PDF të redaktuar.
+        </div>
+
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 mb-5">
+          <div class="relative flex-1 max-w-md">
+            <label for="search-input" class="sr-only">Kërko në arkiv</label>
+            <input
+              id="search-input"
+              type="search"
+              placeholder="Kërko sipas entit, objektit, ligjit ose nr. protokollit..."
+              class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-[#1E2D3D] placeholder-slate-400 focus:outline-none focus:ring-2 focus:ring-sage-600 focus:border-sage-600"
+            />
+          </div>
+
+          <div class="flex flex-wrap gap-2" role="group" aria-label="Filtro sipas statusit">
+            <button type="button" data-status="ALL" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-[#1E2D3D] text-white border border-[#1E2D3D]">
+              Të gjitha
+            </button>
+            <button type="button" data-status="Në pritje" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
+              Në pritje
+            </button>
+            <button type="button" data-status="Përgjigje" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
+              Përgjigje
+            </button>
+            <button type="button" data-status="Vonesë" class="filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-300 hover:bg-slate-50">
+              Vonesë
+            </button>
+          </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-2xl border border-slate-200">
+          <table class="w-full text-left border-collapse text-sm">
+            <thead>
+              <tr class="bg-[#1E2D3D] text-white text-xs uppercase tracking-wider">
+                <th class="px-4 py-3.5 font-semibold whitespace-nowrap">Data</th>
+                <th class="px-4 py-3.5 font-semibold whitespace-nowrap">Enti</th>
+                <th class="px-4 py-3.5 font-semibold min-w-[260px]">Objekti</th>
+                <th class="px-4 py-3.5 font-semibold whitespace-nowrap">Nr. Protokolli</th>
+                <th class="px-4 py-3.5 font-semibold whitespace-nowrap">Statusi</th>
+                <th class="px-4 py-3.5 font-semibold whitespace-nowrap text-right">PDF</th>
+              </tr>
+            </thead>
+            <tbody id="protocol-tbody" class="divide-y divide-slate-200 bg-white"></tbody>
+          </table>
+        </div>
+
+        <div id="empty-state" class="hidden py-10 text-center text-sm text-slate-500 bg-[#F8FAFC] rounded-xl mt-3 border border-slate-200">
+          Nuk u gjet asnjë regjistrim që përputhet me filtrin e zgjedhur.
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== BASHKOHU ME NE ===================== -->
+    <section id="bashkohu" class="py-14 sm:py-20">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-5">
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Pjesëmarrje qytetare</span>
+            <h2 class="text-2xl sm:text-3xl font-bold text-[#1E2D3D] tracking-tight mt-1 mb-3">Bashkohu me ne</h2>
+            <p class="text-sm sm:text-base text-slate-600 leading-relaxed mb-4">
+              Plotësoni të dhënat minimale dhe zgjidhni dërgimin me email. Asnjë e dhënë nuk ruhet në faqe apo në serverë të jashtëm.
+            </p>
+            <div class="p-4 rounded-xl bg-white border border-slate-200 text-xs sm:text-sm text-slate-600 space-y-1.5">
+              <p class="font-semibold text-[#1E2D3D]">Çfarë nuk kërkojmë kurrë:</p>
+              <p>Kartë identiteti (ID), NID, punëdhënës/repart të punonjësve apo të dhëna mjekësore.</p>
+            </div>
+          </div>
+
+          <div class="lg:col-span-7">
+            <form id="join-form" class="bg-white rounded-2xl border border-slate-200 p-6 sm:p-8 space-y-5 shadow-sm">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="member-name" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Emri / Inicialet
+                  </label>
+                  <input
+                    id="member-name"
+                    name="name"
+                    type="text"
+                    required
+                    placeholder="p.sh. E. G. ose Emri"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-[#1E2D3D] focus:outline-none focus:ring-2 focus:ring-sage-600"
+                  />
+                </div>
+
+                <div>
+                  <label for="member-village" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Fshati
+                  </label>
+                  <select
+                    id="member-village"
+                    name="village"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-[#1E2D3D] bg-white focus:outline-none focus:ring-2 focus:ring-sage-600"
+                  >
+                    <option value="Marinëz">Marinëz</option>
+                    <option value="Zharrëz">Zharrëz</option>
+                    <option value="Sheqishte">Sheqishte</option>
+                    <option value="Belinë">Belinë</option>
+                    <option value="Kallm">Kallm</option>
+                    <option value="Frashër">Frashër</option>
+                    <option value="Kuman">Kuman</option>
+                    <option value="Tjetër / Përreth">Tjetër / Përreth</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="member-role" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Roli
+                  </label>
+                  <select
+                    id="member-role"
+                    name="role"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-[#1E2D3D] bg-white focus:outline-none focus:ring-2 focus:ring-sage-600"
+                  >
+                    <option value="Mbështetës (përditësime)">Mbështetës (përditësime)</option>
+                    <option value="Vullnetar (verifikim / arkiv)">Vullnetar (verifikim / arkiv)</option>
+                    <option value="Sinjalizim i rezervuar">Sinjalizim i rezervuar</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="member-contact" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1.5">
+                    Kontakt (Email ose Telefon)
+                  </label>
+                  <input
+                    id="member-contact"
+                    name="contact"
+                    type="text"
+                    required
+                    placeholder="email ose numër kontakti"
+                    class="w-full px-4 py-2.5 rounded-xl border border-slate-300 text-sm text-[#1E2D3D] focus:outline-none focus:ring-2 focus:ring-sage-600"
+                  />
+                </div>
+              </div>
+
+              <label class="flex items-start gap-3 p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs sm:text-sm text-slate-700 cursor-pointer">
+                <input
+                  id="privacy-consent"
+                  type="checkbox"
+                  required
+                  class="mt-1 w-4 h-4 rounded border-slate-300 text-sage-600 focus:ring-sage-600"
+                />
+                <span>
+                  Pranoj që të dhënat e mia të përdoren vetëm për komunikime të nismës „E Ardhmja e Përbashkët”, në përputhje me <strong>Ligjin nr. 9887/2008</strong>. Të dhënat nuk publikohen.
+                </span>
+              </label>
+
+              <!-- Anteprima del testo pronto -->
+              <div id="email-preview-box" class="hidden space-y-2">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500">Teksti i gatshëm për email</span>
+                <pre id="email-preview" class="p-3.5 rounded-xl bg-[#F8FAFC] border border-slate-200 text-xs text-slate-700 whitespace-pre-wrap font-mono"></pre>
+              </div>
+
+              <p id="join-feedback" class="hidden text-xs sm:text-sm font-medium text-sage-700 bg-sage-50 border border-sage-100 rounded-xl px-4 py-3"></p>
+
+              <div class="flex flex-col sm:flex-row flex-wrap gap-3">
+                <button type="submit" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-[#1E2D3D] hover:bg-slatebrand-800 text-white text-sm font-semibold transition-colors">
+                  Hap në Email
+                </button>
+                <button id="copy-request-btn" type="button" class="inline-flex items-center justify-center px-5 py-3 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold transition-colors">
+                  Kopjo Tekstin
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== KONTAKT & RREGULLAT E PRIVATËSISË ===================== -->
+    <section id="kontakt" class="py-14 sm:py-20 bg-white border-t border-slate-200">
+      <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="mb-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Komunikim i sigurt</span>
+          <h2 class="text-2xl sm:text-3xl font-bold text-[#1E2D3D] tracking-tight mt-1">Kontakt &amp; Rregullat e Privatësisë</h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <div class="bg-[#F8FAFC] rounded-2xl border border-slate-200 p-6 sm:p-8 flex flex-col justify-between">
+            <div>
+              <h3 class="text-lg font-bold text-[#1E2D3D] mb-2">Email-i i dedikuar</h3>
+              <p class="text-sm text-slate-600 leading-relaxed mb-6">
+                Për fakte, dokumente ose bashkëpunim qytetar, përdorni adresën e mëposhtme të ndarë nga profilet personale.
+              </p>
+
+              <div class="p-4 rounded-xl bg-white border border-slate-200">
+                <span class="block text-xs font-semibold uppercase tracking-wider text-slate-500 mb-2">Adresa zyrtare</span>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <a href="mailto:eardhmjaeperbashket@gmail.com" id="contact-email" class="text-sm font-semibold text-[#1E2D3D] hover:text-sage-700 underline-offset-2 hover:underline break-all">
+                    eardhmjaeperbashket@gmail.com
+                  </a>
+                  <button id="copy-email-btn" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg bg-sage-600 hover:bg-sage-700 text-white text-xs font-semibold transition-colors shrink-0">
+                    Kopjo Email-in
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#1E2D3D] text-slate-100 rounded-2xl p-6 sm:p-8">
+            <span class="block text-xs font-semibold uppercase tracking-wider text-warmgold-500 mb-1">Ligji nr. 9887/2008</span>
+            <h3 class="text-lg font-bold text-white mb-4">Rregullat e Privatësisë</h3>
+            <ul class="space-y-3 text-sm text-slate-200 leading-relaxed">
+              <li><strong class="text-warmgold-500">•</strong> Mos dërgoni emra, ID, numra telefoni, adresa apo raporte mjekësore (KEMP) në komente publike.</li>
+              <li><strong class="text-warmgold-500">•</strong> Sinjalizimet e punonjësve anonimizohen dhe kthehen në pyetje objektive.</li>
+              <li><strong class="text-sage-100">•</strong> Çdo PDF në arkiv redaktohet përpara publikimit.</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ===================== FOOTER ===================== -->
+  <footer class="bg-[#1E2D3D] text-slate-300 border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm">
+      <p class="font-semibold text-white">&copy; 2026 E Ardhmja e Përbashkët — Nismë Qytetare e Pavarur</p>
+      <p class="text-slate-400">Fakte, ligj dhe protokolle zyrtare</p>
+    </div>
+  </footer>
+
+  <!-- ===================== CUSTOM PDF MODAL ===================== -->
+  <div id="pdf-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1E2D3D]/60 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 border border-slate-200 shadow-lg">
+      <div class="flex items-start justify-between gap-4 mb-3">
+        <h3 id="modal-title" class="text-base font-bold text-[#1E2D3D]">Dokument PDF</h3>
+        <button id="close-modal-btn" type="button" class="p-1.5 rounded-lg text-slate-400 hover:bg-slate-100 hover:text-[#1E2D3D]" aria-label="Mbyll">✕</button>
+      </div>
+      <div id="modal-body" class="text-sm text-slate-600 leading-relaxed mb-5 space-y-2"></div>
+      <div class="flex justify-end gap-2">
+        <a id="modal-pdf-link" href="#" target="_blank" rel="noopener noreferrer" class="hidden px-4 py-2 rounded-xl bg-sage-600 hover:bg-sage-700 text-white text-sm font-semibold">
+          Hap PDF-në
+        </a>
+        <button id="modal-ok-btn" type="button" class="px-5 py-2 rounded-xl bg-[#1E2D3D] hover:bg-slatebrand-800 text-white text-sm font-semibold">
+          E kuptova
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================== TOAST NOTIFICATION ===================== -->
+  <div id="toast" class="hidden fixed bottom-6 right-6 z-50 flex items-center gap-2.5 px-4 py-3 rounded-xl bg-[#1E2D3D] text-white text-sm font-medium border border-slate-700">
+    <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+    <span id="toast-text">U kopjua në kujtesë!</span>
+  </div>
+
+  <!-- ===================== SCRIPT ===================== -->
+  <script>
+    // HTML escape helper (XSS protection for dynamic rendering)
+    function escapeHtml(value) {
+      return String(value ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    // Mobile menu toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    mobileMenu.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Toast helper
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toast-text');
+    let toastTimer;
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('hidden');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.add('hidden'), 2600);
+    }
+
+    // Modern Clipboard helper with legacy fallback
+    async function copyToClipboard(text, message) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          showToast(message);
+          return;
+        }
+      } catch (err) {
+        console.warn('Clipboard API dështoi, po provohet fallback:', err);
+      }
+
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(message);
+      } catch (err) {
+        console.error('Kopjimi dështoi:', err);
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    // Copy email button
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    const contactEmailEl = document.getElementById('contact-email');
+    copyEmailBtn.addEventListener('click', () => {
+      copyToClipboard(contactEmailEl.textContent.trim(), 'Email-i u kopjua në kujtesë!');
+    });
+
+    // Bashkohu me ne (static mailto + copy + preview)
+    const joinForm = document.getElementById('join-form');
+    const joinFeedback = document.getElementById('join-feedback');
+    const copyRequestBtn = document.getElementById('copy-request-btn');
+    const previewBox = document.getElementById('email-preview-box');
+    const previewText = document.getElementById('email-preview');
+    const destinationEmail = 'eardhmjaeperbashket@gmail.com';
+
+    function buildMembershipSummary() {
+      const name = document.getElementById('member-name').value.trim() || '[Emri/Inicialet]';
+      const village = document.getElementById('member-village').value;
+      const role = document.getElementById('member-role').value;
+      const contact = document.getElementById('member-contact').value.trim() || '[Kontakt]';
+      const consent = document.getElementById('privacy-consent').checked ? 'PO (Ligji 9887/2008)' : 'JO';
+
+      return [
+        'Aderim – E Ardhmja e Përbashkët',
+        `Emri/Inicialet: ${name}`,
+        `Fshati: ${village}`,
+        `Roli: ${role}`,
+        `Kontakt: ${contact}`,
+        `Pëlqimi i privatësisë: ${consent}`
+      ].join('\n');
+    }
+
+    function showPreview() {
+      previewText.textContent = buildMembershipSummary();
+      previewBox.classList.remove('hidden');
+    }
+
+    if (joinForm) {
+      joinForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!document.getElementById('privacy-consent').checked) {
+          joinFeedback.textContent = 'Ju lutem pranoni rregullat e privatësisë (Ligji nr. 9887/2008).';
+          joinFeedback.classList.remove('hidden');
+          return;
+        }
+
+        const summary = buildMembershipSummary();
+        showPreview();
+
+        const subject = encodeURIComponent('Aderim – E Ardhmja e Përbashkët');
+        const body = encodeURIComponent(summary);
+        window.location.href = `mailto:${destinationEmail}?subject=${subject}&body=${body}`;
+
+        joinFeedback.textContent = `Po hapet klienti i email-it drejt ${destinationEmail}. Nëse nuk hapet, përdorni butonin „Kopjo Tekstin”.`;
+        joinFeedback.classList.remove('hidden');
+      });
+
+      copyRequestBtn.addEventListener('click', () => {
+        const summary = buildMembershipSummary();
+        showPreview();
+        copyToClipboard(summary, 'Teksti u kopjua!');
+        joinFeedback.textContent = `Teksti u kopjua. Ngjiteni në një email të ri drejt ${destinationEmail}.`;
+        joinFeedback.classList.remove('hidden');
+      });
+    }
+
+    // Protocol Archive Data (id univoci, pronto per PDF reali)
+    const protocols = [
+      {
+        id: 'prot-2026-001',
+        date: '15.01.2026',
+        entity: 'AKPA – Drejtoria Rajonale Fier',
+        law: 'Ligji 119/2014 & Ligji 15/2019',
+        subject: 'Kërkesë për informacion (Ligji 119/2014): Kuotat e punësimit (neni 20) dhe Fondi Social (Ligji 15/2019).',
+        protocol: 'SHB-001/2026 (Shembull)',
+        status: 'Në pritje',
+        responseDate: null,
+        pdfUrl: null,
+        redacted: true
+      },
+      {
+        id: 'prot-2026-002',
+        date: '20.01.2026',
+        entity: 'Bashkia Patos',
+        law: 'Ligji 119/2014',
+        subject: 'Transparencë mbi fondet publike për ngrohjen, transportin dhe mirëmbajtjen e shkollave e rrugëve rurale.',
+        protocol: 'SHB-002/2026 (Shembull)',
+        status: 'Përgjigje',
+        responseDate: '02.02.2026',
+        pdfUrl: null,
+        redacted: true
+      },
+      {
+        id: 'prot-2026-003',
+        date: '28.01.2026',
+        entity: 'ISHMT / Inspektorati i Punës',
+        law: 'Ligji 119/2014',
+        subject: 'Inspektimet e kryera për sigurinë në punë dhe rregullsinë kontraktore në zonën Patos–Marinëz.',
+        protocol: 'SHB-003/2026 (Shembull)',
+        status: 'Vonesë',
+        responseDate: null,
+        pdfUrl: null,
+        redacted: true
+      },
+      {
+        id: 'prot-2026-004',
+        date: '02.02.2026',
+        entity: 'Agjencia Kombëtare e Mjedisit (AKM)',
+        law: 'Ligji 119/2014',
+        subject: 'Raportet publike mbi cilësinë e ajrit, ujit dhe emetimet pranë zonave të banuara.',
+        protocol: 'SHB-004/2026 (Shembull)',
+        status: 'Në pritje',
+        responseDate: null,
+        pdfUrl: null,
+        redacted: true
+      }
+    ];
+
+    const protocolById = new Map(protocols.map(p => [p.id, p]));
+
+    let activeStatus = 'ALL';
+    let lastModalTrigger = null;
+
+    const tbody = document.getElementById('protocol-tbody');
+    const searchInput = document.getElementById('search-input');
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const recordCount = document.getElementById('record-count');
+    const emptyState = document.getElementById('empty-state');
+
+    // Modal elements
+    const pdfModal = document.getElementById('pdf-modal');
+    const modalTitle = document.getElementById('modal-title');
+    const modalBody = document.getElementById('modal-body');
+    const modalPdfLink = document.getElementById('modal-pdf-link');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+    const modalOkBtn = document.getElementById('modal-ok-btn');
+
+    function openPdfModal(item, triggerEl) {
+      lastModalTrigger = triggerEl || null;
+      const isExample = !item.pdfUrl;
+      modalTitle.textContent = isExample ? 'Dokument PDF (Shembull)' : 'Dokument PDF i redaktuar';
+
+      const details = [
+        `<p><strong class="text-[#1E2D3D]">Enti:</strong> ${escapeHtml(item.entity)}</p>`,
+        `<p><strong class="text-[#1E2D3D]">Protokolli:</strong> ${escapeHtml(item.protocol)}</p>`,
+        `<p><strong class="text-[#1E2D3D]">Baza ligjore:</strong> ${escapeHtml(item.law)}</p>`
+      ];
+      if (item.responseDate) {
+        details.push(`<p><strong class="text-[#1E2D3D]">Data e përgjigjes:</strong> ${escapeHtml(item.responseDate)}</p>`);
+      }
+      if (isExample) {
+        details.push(`<p class="pt-1 text-slate-500">Ky është një shabllon. Pasi të dërgohet kërkesa zyrtare, këtu do të lidhet PDF-ja e redaktuar.</p>`);
+        modalPdfLink.classList.add('hidden');
+        modalPdfLink.removeAttribute('href');
+      } else {
+        modalPdfLink.href = item.pdfUrl;
+        modalPdfLink.classList.remove('hidden');
+      }
+
+      modalBody.innerHTML = details.join('');
+      pdfModal.classList.remove('hidden');
+      closeModalBtn.focus();
+    }
+
+    function closePdfModal() {
+      if (pdfModal.classList.contains('hidden')) return;
+      pdfModal.classList.add('hidden');
+      if (lastModalTrigger && typeof lastModalTrigger.focus === 'function') {
+        lastModalTrigger.focus();
+      }
+    }
+
+    closeModalBtn.addEventListener('click', closePdfModal);
+    modalOkBtn.addEventListener('click', closePdfModal);
+    pdfModal.addEventListener('click', (e) => {
+      if (e.target === pdfModal) closePdfModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closePdfModal();
+    });
+
+    function getStatusBadge(status) {
+      if (status === 'Përgjigje') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-700">Përgjigje</span>`;
+      }
+      if (status === 'Vonesë') {
+        return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-800">Vonesë</span>`;
+      }
+      return `<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-warmgold-100 text-[#1E2D3D]">Në pritje</span>`;
+    }
+
+    filterButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        activeStatus = btn.dataset.status;
+        filterButtons.forEach(b => {
+          b.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-white text-slate-700 border border-slate-300 hover:bg-slate-50';
+        });
+        btn.className = 'filter-btn px-4 py-2 rounded-full text-xs sm:text-sm font-semibold transition-colors bg-[#1E2D3D] text-white border border-[#1E2D3D]';
+        renderTable();
+      });
+    });
+
+    function renderTable() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = protocols.filter(item => {
+        const matchesStatus = activeStatus === 'ALL' || item.status === activeStatus;
+        const matchesQuery =
+          !query ||
+          item.entity.toLowerCase().includes(query) ||
+          item.subject.toLowerCase().includes(query) ||
+          item.protocol.toLowerCase().includes(query) ||
+          item.law.toLowerCase().includes(query) ||
+          item.date.toLowerCase().includes(query);
+        return matchesStatus && matchesQuery;
+      });
+
+      recordCount.textContent = `Duke shfaqur ${filtered.length} nga ${protocols.length} regjistrime`;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      tbody.innerHTML = filtered.map(item => `
+        <tr class="hover:bg-[#F8FAFC] transition-colors">
+          <td class="px-4 py-4 text-slate-600 whitespace-nowrap font-mono text-xs">${escapeHtml(item.date)}</td>
+          <td class="px-4 py-4 font-semibold text-[#1E2D3D] whitespace-nowrap">${escapeHtml(item.entity)}</td>
+          <td class="px-4 py-4 text-slate-600 leading-snug">${escapeHtml(item.subject)}</td>
+          <td class="px-4 py-4 text-slate-700 font-mono text-xs whitespace-nowrap">${escapeHtml(item.protocol)}</td>
+          <td class="px-4 py-4 whitespace-nowrap">${getStatusBadge(item.status)}</td>
+          <td class="px-4 py-4 whitespace-nowrap text-right">
+            <button type="button" data-id="${escapeHtml(item.id)}" class="pdf-btn inline-flex items-center px-3 py-1.5 rounded-lg bg-[#F8FAFC] hover:bg-sage-50 text-[#1E2D3D] hover:text-sage-700 text-xs font-semibold border border-slate-200 transition-colors">
+              ${item.pdfUrl ? 'Hap PDF' : 'PDF (Shembull)'}
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.pdf-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const item = protocolById.get(btn.dataset.id);
+          if (item) openPdfModal(item, btn);
+        });
+      });
+    }
+
+    searchInput.addEventListener('input', renderTable);
+    renderTable();
+  </script>
+</body>
+</html>
