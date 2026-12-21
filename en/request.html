@@ -1,0 +1,19 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Information request template | E Ardhmja e Përbashkët</title><meta name="description" content="A simple template for requesting public information from authorities in Albania."><link rel="stylesheet" href="../style.css"></head><body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html">E Ardhmja e Përbashkët<small>Independent civic initiative</small></a><nav class="nav"><a href="index.html">Home</a><a href="index.html#rights">Community rights</a><a href="index.html#access">Information</a><a class="lang" href="../kerkesa.html">SQ</a></nav></div></header><main><section class="hero"><div class="wrap"><p class="eyebrow">Practical tool · Adaptable template</p><h1>Ask for information. Keep a record.</h1><p>This template is for requests to public authorities under Law No. 119/2014. Fill in the bracketed fields and remove anything you do not need.</p></div></section><section class="section"><div class="wrap content"><h2>Public information request template</h2><p>Before sending, verify the authority’s official name and contact details. Do not include personal data that is not needed to identify and process the request.</p><textarea id="requestText" rows="20" aria-label="Public information request template">To: [Name of public authority]
+
+Subject: Request for information under Law No. 119/2014 on the Right to Information
+
+I, [full name], request access to the following information/documents:
+
+1. [Clearly describe the document or information requested, e.g. a copy of the current environmental permit for the identified activity/installation.]
+2. [If needed, specify the time period or area.]
+3. [If requesting several documents, list them separately.]
+
+Please provide the information electronically to: [email address].
+
+If your authority does not hold the requested information, please apply the procedure under Article 12 of Law No. 119/2014 and inform me of the competent authority.
+
+If the request is refused in whole or in part, please provide a reasoned written decision and the legal basis for the restriction.
+
+Date: [date]
+Full name: [name]
+Signature: [if required for the chosen submission method]</textarea><p><button class="btn primary" type="button" id="copyRequest">Copy template</button> <span id="copyStatus" role="status" aria-live="polite"></span></p><div class="callout"><b>Key deadlines</b><p>As a rule, a response is due within 10 working days. In cases set out by law, this may be extended by up to 5 working days, with notice. If the request is forwarded to another authority, the deadline is 15 working days from receipt by the first authority. Failure to process the request within the deadline is treated as a refusal (Article 15).</p><p>An administrative complaint to the Commissioner must be filed within 30 working days of notification of refusal or expiry of the response period (Article 24).</p></div><p class="muted">This is an indicative template, not an official form or individual legal advice. For complex cases, check the consolidated law and seek legal assistance.</p><p><a href="https://qbz.gov.al/eli/ligj/2014/09/18/119">Law No. 119/2014 on the QBZ website</a> · <a href="index.html">Return to the guide</a></p></div></section></main><footer class="footer"><div class="wrap">E ARDHMJA E PËRBASHKËT · Independent, informal civic initiative.</div></footer><script>document.getElementById('copyRequest').addEventListener('click',async()=>{const t=document.getElementById('requestText');try{await navigator.clipboard.writeText(t.value);document.getElementById('copyStatus').textContent='Copied.';}catch(e){t.select();document.execCommand('copy');document.getElementById('copyStatus').textContent='Text selected; copy it manually if it was not copied.';}});</script></body></html>
