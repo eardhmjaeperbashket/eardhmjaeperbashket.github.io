@@ -5,12 +5,9 @@ compatibility_date = "2026-12-23"
 [[d1_databases]]
 binding = "DB"
 database_name = "eap-community"
-database_id = "REPLACE_WITH_D1_DATABASE_ID"
+database_id = "df143035-a18d-4caf-8342-7e32e6c51067"
 migrations_dir = "migrations"
 
-[[r2_buckets]]
-binding = "UPLOADS"
-bucket_name = "eap-community-private"
 
 [vars]
 ALLOWED_ORIGIN = "https://eardhmjaeperbashket.github.io"
