@@ -69,7 +69,7 @@ async function handle(request, env) {
 
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (url.pathname === "/api/health" && request.method === "GET") {
-    return json({ ok: true, service: "community-api" }, 200, cors);
+    return json({ ok: true, service: "community-api", adminAuthConfigured: Boolean(env.ADMIN_API_TOKEN) }, 200, cors);
   }
 
   if (url.pathname === "/api/reports" && request.method === "GET") {
