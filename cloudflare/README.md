@@ -1,34 +1,31 @@
-# E Ardhmja e Përbashkët — Community reporting API
+# Community reporting API — deployment guide
 
-This is the first deployable backend slice for the static GitHub Pages site.
+This is the first backend slice for the static GitHub Pages site. It stores submissions privately, requires server-side Turnstile verification, and exposes only volunteer-approved text through the public API.
 
 ## Included
-
-- Public report submission, stored as **pending** in D1.
-- Optional private attachment in R2 (JPG, PNG, WEBP or PDF, max 5 MB).
-- Server-side Cloudflare Turnstile verification.
-- Public API returns approved reports only.
-- Volunteer moderation API protected by a shared secret entered manually in the admin page. The secret is never embedded in the HTML or JavaScript.
-- Attachments remain private and can only be downloaded through the authenticated moderation API.
-
-The site does not publish submissions automatically. A volunteer must review and approve each item.
+- Submission to D1 with initial status `pending`.
+- Optional private R2 attachment (JPEG, PNG, WEBP or PDF, max 5 MB).
+- Public endpoint returns approved reports only.
+- Volunteer moderation page at `/community-admin.html`, protected by a secret bearer token entered by each volunteer.
+- Private attachment download through the authenticated moderation API.
+- Albanian and English community pages use the same API.
 
 ## 1. Create Cloudflare resources
-
-From this directory (requires Node.js and Wrangler):
+Install Wrangler and authenticate:
 
 ```sh
 npm install -g wrangler
 wrangler login
+cd cloudflare
 wrangler d1 create eap-community
 wrangler r2 bucket create eap-community-private
 ```
 
-Copy the D1 database ID into `wrangler.toml` in place of `REPLACE_WITH_D1_DATABASE_ID`.
+Copy the D1 database ID from the command output into `wrangler.toml`, replacing `REPLACE_WITH_D1_DATABASE_ID`.
 
-Create a Turnstile widget in Cloudflare. Add the production GitHub Pages hostname to its allowed hostnames. Put its site key in `wrangler.toml` and `../community-config.js`.
+Create a Turnstile widget in the Cloudflare dashboard and allow the hostname `eardhmjaeperbashket.github.io`. Copy its public site key into `wrangler.toml` and the root `community-config.js`.
 
-## 2. Apply the database migration and deploy
+## 2. Apply migration and deploy
 
 ```sh
 wrangler d1 migrations apply eap-community --remote
@@ -37,37 +34,38 @@ wrangler secret put ADMIN_API_TOKEN
 wrangler deploy
 ```
 
-Use a long random admin token (at least 32 random bytes). Share it only with the volunteers who are authorized to moderate reports. Rotate it if a volunteer leaves or it may have been exposed.
+For `TURNSTILE_SECRET`, paste the secret from the Turnstile dashboard. For `ADMIN_API_TOKEN`, generate a random secret of at least 32 bytes. Keep it in a password manager and share it only with trusted volunteers. Rotate it when access changes. It is not stored in GitHub or in the public site.
 
-## 3. Configure the Worker
+## 3. Configure the public site
 
-Set `ALLOWED_ORIGIN` to the exact production origin of the website. The current value is `https://eardhmjaeperbashket.github.io`.
+After deployment, copy the Worker URL (for example, `https://eap-community-api.<account>.workers.dev`) into `community-config.js`. Set the Turnstile site key there as well. The site key is public; the Turnstile secret and admin token must remain encrypted Worker secrets.
 
-After deployment, copy the Worker URL into `community-config.js`. Keep the Turnstile site key there; **never** put `TURNSTILE_SECRET` or `ADMIN_API_TOKEN` in a public file.
+The Worker currently accepts browser requests only from `https://eardhmjaeperbashket.github.io`. If the Pages domain changes, update `ALLOWED_ORIGIN` and redeploy.
 
-## 4. Test
+## 4. Test before announcing
 
 ```sh
 curl https://YOUR-WORKER-URL/api/health
 ```
 
-Submit a test report through `komuniteti.html`, then open `community-admin.html`, enter the admin token and review the pending item. Approve it and verify it appears in the public list.
+Then:
+1. Submit a test report through `/komuniteti.html`.
+2. Open `/community-admin.html` and enter the volunteer token.
+3. Confirm the report is pending and the attachment is private.
+4. Approve the report.
+5. Confirm it appears in the public list.
+6. Confirm rejected and pending reports never appear publicly.
 
-## Data and privacy model
+## Privacy and operational safeguards
 
-- No name, phone number, email address or IP address is intentionally stored by this application.
-- The report text and area are visible to moderators. Only approved report text, category, area and event date are returned by the public endpoint.
-- Attachments are private in R2. They are not automatically published, even when a report is approved.
-- Ask contributors not to include names, health details, home addresses or other sensitive personal data in descriptions or attachments.
-- The area field is a locality/neighbourhood, not a street address or GPS coordinate.
-- Set a retention and deletion schedule before accepting real submissions. D1 and R2 backups/retention must be considered separately.
-- The shared admin token is a simple initial volunteer gate, not individual accounts or role-based access. Use it only with trusted volunteers and rotate it when access changes.
+- The application does not ask for or intentionally store submitter names, email addresses, phone numbers or IP addresses.
+- Report descriptions and locality are visible to authorized moderators. Only approved description, category, locality and event date are returned publicly.
+- Attachments are private in R2 and are never exposed by the public API, even after approval.
+- The form asks contributors not to submit health details, personal names, home addresses, licence plates or identity documents.
+- The locality field must not contain a street address or exact home location.
+- The volunteer admin token is a shared credential: it does not provide individual volunteer identities, separate permissions or a full audit trail. Limit distribution and rotate it when needed.
+- Set a written retention and deletion policy before accepting real reports. D1 and R2 require separate retention/deletion handling.
+- Review attachments manually for personal data and EXIF/GPS metadata before any separate decision to publish them.
+- This first version does not include a public map, email notifications, individual volunteer accounts or moderation audit log.
 
-## Not included in this first slice
-
-- Interactive map / geographic coordinates.
-- Individual volunteer accounts and audit log.
-- Email notifications and follow-up messaging.
-- Automated redaction of faces, license plates, EXIF metadata or sensitive content.
-
-Do not announce the system as operational until Cloudflare resources, secrets, Turnstile, the Worker URL and an end-to-end test have been configured.
+Do not announce the form as operational until the D1 and R2 resources, Worker secrets, Turnstile, Worker URL and end-to-end test are complete.
