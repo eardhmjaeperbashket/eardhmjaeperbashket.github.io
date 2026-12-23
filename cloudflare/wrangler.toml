@@ -1,0 +1,21 @@
+name = "eap-community-api"
+main = "src/index.js"
+compatibility_date = "2026-12-23"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "eap-community"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "UPLOADS"
+bucket_name = "eap-community-private"
+
+[vars]
+ALLOWED_ORIGIN = "https://eardhmjaeperbashket.github.io"
+TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
+
+# Set encrypted secrets with Wrangler; never commit them:
+# wrangler secret put TURNSTILE_SECRET
+# wrangler secret put ADMIN_API_TOKEN
