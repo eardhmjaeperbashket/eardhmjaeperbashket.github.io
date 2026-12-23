@@ -93,10 +93,22 @@ async function handle(request, env) {
     const consent = form.get("publicationConsent") === "yes";
     const turnstileToken = String(form.get("turnstileToken") || "");
     const attachment = form.get("attachment");
+    if (attachment && typeof attachment === "object" && attachment.size > 0) {
+      return json({ error: "Bashkëngjitjet nuk janë të disponueshme në këtë version." }, 400, cors);
+    }
+    const shareLocation = String(form.get("shareLocation") || "");
+    const rawLatitude = String(form.get("latitude") || "");
+    const rawLongitude = String(form.get("longitude") || "");
+    const latitude = rawLatitude === "" ? null : Number(rawLatitude);
+    const longitude = rawLongitude === "" ? null : Number(rawLongitude);
+    const hasValidCoordinates = Number.isFinite(latitude) && latitude >= -90 && latitude <= 90 &&
+      Number.isFinite(longitude) && longitude >= -180 && longitude <= 180;
+    const locationShared = shareLocation === "yes" && hasValidCoordinates;
 
     if (!CATEGORIES.has(category) || area.length < 2 || area.length > 100 ||
         description.length < 20 || description.length > 3000 ||
-        eventDate === undefined || !consent) {
+        eventDate === undefined || !consent || !["yes", "no"].includes(shareLocation) ||
+        (shareLocation === "yes" && !hasValidCoordinates)) {
       return json({ error: "Kontrollo kategorinë, vendin, datën, përshkrimin dhe pëlqimin." }, 400, cors);
     }
     if (!await verifyTurnstile(turnstileToken, env.TURNSTILE_SECRET)) {
@@ -117,8 +129,8 @@ async function handle(request, env) {
     const publicId = crypto.randomUUID();
     try {
       await env.DB.prepare(
-        "INSERT INTO reports (public_id, category, area, event_date, description, attachment_key, attachment_type) VALUES (?, ?, ?, ?, ?, ?, ?)"
-      ).bind(publicId, category, area, eventDate, description, attachmentKey, attachmentType).run();
+        "INSERT INTO reports (public_id, category, area, event_date, description, latitude, longitude, location_shared, attachment_key, attachment_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+      ).bind(publicId, category, area, eventDate, description, locationShared ? latitude : null, locationShared ? longitude : null, locationShared ? 1 : 0, attachmentKey, attachmentType).run();
     } catch (error) {
       if (attachmentKey) await env.UPLOADS.delete(attachmentKey);
       throw error;
@@ -135,8 +147,8 @@ async function handle(request, env) {
         return json({ error: "Invalid status" }, 400, cors);
       }
       const query = status === "all"
-        ? "SELECT id, public_id, category, area, event_date, description, status, attachment_key, created_at FROM reports ORDER BY created_at DESC LIMIT 200"
-        : "SELECT id, public_id, category, area, event_date, description, status, attachment_key, created_at FROM reports WHERE status = ? ORDER BY created_at DESC LIMIT 200";
+        ? "SELECT id, public_id, category, area, event_date, description, latitude, longitude, location_shared, status, attachment_key, created_at FROM reports ORDER BY created_at DESC LIMIT 200"
+        : "SELECT id, public_id, category, area, event_date, description, latitude, longitude, location_shared, status, attachment_key, created_at FROM reports WHERE status = ? ORDER BY created_at DESC LIMIT 200";
       const result = status === "all" ? await env.DB.prepare(query).all() : await env.DB.prepare(query).bind(status).all();
       return json({ reports: result.results.map(r => ({ ...r, has_attachment: Boolean(r.attachment_key), attachment_key: undefined })) }, 200, cors);
     }
