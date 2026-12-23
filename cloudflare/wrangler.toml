@@ -11,7 +11,7 @@ migrations_dir = "migrations"
 
 [vars]
 ALLOWED_ORIGIN = "https://eardhmjaeperbashket.github.io"
-TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
+TURNSTILE_SITE_KEY = "0x4AAAAAAG-oswiueHsXLUnt"
 
 # Set encrypted secrets with Wrangler; never commit them:
 # wrangler secret put TURNSTILE_SECRET
