@@ -93,6 +93,9 @@ async function handle(request, env) {
     const consent = form.get("publicationConsent") === "yes";
     const turnstileToken = String(form.get("turnstileToken") || "");
     const attachment = form.get("attachment");
+    if (attachment && typeof attachment === "object" && attachment.size > 0) {
+      return json({ error: "Bashkëngjitjet nuk janë të disponueshme në këtë version." }, 400, cors);
+    }
     const shareLocation = String(form.get("shareLocation") || "");
     const rawLatitude = String(form.get("latitude") || "");
     const rawLongitude = String(form.get("longitude") || "");
