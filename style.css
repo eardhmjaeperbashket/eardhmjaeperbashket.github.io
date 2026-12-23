@@ -68,3 +68,10 @@
 @media(max-width:900px){.home-header-inner{align-items:flex-start;flex-direction:column;padding:13px 0}.home-nav{justify-content:flex-start;padding-bottom:5px}.home-cards{grid-template-columns:repeat(2,minmax(0,1fr))}.home-hero-grid{grid-template-columns:1fr 210px;gap:35px}}
 @media(max-width:620px){.home-shell{width:min(100% - 32px,1160px)}.home-nav{gap:10px 16px}.home-nav a{font-size:12px}.home-hero-grid,.home-intro-layout,.home-manifesto-inner,.home-areas-inner{grid-template-columns:1fr}.home-hero-note{max-width:340px;margin-top:12px}.home-section-heading{display:block}.home-section-heading>p{margin-top:18px}.home-cards{grid-template-columns:1fr}.home-card{min-height:0}.home-footer-inner{align-items:flex-start;flex-direction:column}.home-hero h1{font-size:clamp(39px,12vw,58px)}}
 @media(prefers-reduced-motion:reduce){.home-page *{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Shared site header: keep the logo contained on every non-homepage page */
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.brand img{display:block;width:48px;height:48px;max-width:48px;max-height:48px;flex:0 0 48px;object-fit:contain}
+.brand>span{display:block;min-width:0;line-height:1.25}
+.brand small{line-height:1.3}
