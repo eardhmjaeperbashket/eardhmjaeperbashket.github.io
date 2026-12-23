@@ -57,8 +57,9 @@ async function validFile(file) {
 }
 async function requireAdmin(request, env) {
   const auth = request.headers.get("authorization") || "";
-  const token = auth.startsWith("Bearer ") ? auth.slice(7) : "";
-  return Boolean(env.ADMIN_API_TOKEN && safeEqual(token, env.ADMIN_API_TOKEN));
+  const token = auth.startsWith("Bearer ") ? auth.slice(7).trim() : "";
+  const configuredToken = typeof env.ADMIN_API_TOKEN === "string" ? env.ADMIN_API_TOKEN.trim() : "";
+  return Boolean(configuredToken && safeEqual(token, configuredToken));
 }
 async function handle(request, env) {
   const url = new URL(request.url);
