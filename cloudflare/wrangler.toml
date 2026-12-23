@@ -16,6 +16,6 @@ bucket_name = "eap-community-private"
 ALLOWED_ORIGIN = "https://eardhmjaeperbashket.github.io"
 TURNSTILE_SITE_KEY = "REPLACE_WITH_TURNSTILE_SITE_KEY"
 
-# Set these as encrypted Worker secrets, never in this file:
-# npx wrangler secret put TURNSTILE_SECRET
-# npx wrangler secret put ADMIN_API_TOKEN
+# Set encrypted secrets with Wrangler; never commit them:
+# wrangler secret put TURNSTILE_SECRET
+# wrangler secret put ADMIN_API_TOKEN
