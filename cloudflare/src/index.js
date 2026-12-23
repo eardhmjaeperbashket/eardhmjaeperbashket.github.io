@@ -1,8 +1,8 @@
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
 const CATEGORIES = new Set([
-  "Odore di gas o fumo", "Combustione di gas (flaring)", "Acqua",
-  "Terreno", "Rifiuti o sversamenti", "Rumore o vibrazioni", "Altro"
+  "Erë gazi ose tym", "Djegie gazi (flaring)", "Ujë",
+  "Tokë", "Mbetje ose derdhje", "Zhurmë ose dridhje", "Tjetër"
 ]);
 
 function json(data, status = 200, headers = {}) {
@@ -80,6 +80,8 @@ async function handle(request, env) {
   }
 
   if (url.pathname === "/api/reports" && request.method === "POST") {
+    const declaredLength = Number(request.headers.get("content-length") || 0);
+    if (declaredLength > 6 * 1024 * 1024) return json({ error: "Kërkesa është shumë e madhe." }, 413, cors);
     let form;
     try { form = await request.formData(); }
     catch { return json({ error: "Invalid form data" }, 400, cors); }
