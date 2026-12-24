@@ -1,5 +1,221 @@
-<!doctype html><html lang="sq"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Moderimi i komunitetit | E Ardhmja e Përbashkët</title><link rel="icon" href="simboli-e-ardhmja.png"><link rel="stylesheet" href="style.css"><style>.admin-wrap{max-width:900px;margin:auto;padding:48px 18px}.admin-panel{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px;margin:18px 0}.admin-panel input,.admin-panel select{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;font:inherit;margin:6px 0 12px}.admin-item{border-top:1px solid var(--line);padding:18px 0}.admin-item p{white-space:pre-wrap}.admin-actions{display:flex;gap:8px;flex-wrap:wrap}.admin-actions button{border:1px solid var(--line);background:#f5f3ec;border-radius:20px;padding:8px 14px;cursor:pointer;font:inherit}.admin-status{font-size:12px;font-weight:800;text-transform:uppercase;color:var(--rust)}</style></head><body><header class="site-header"><div class="wrap header-inner"><a class="brand" href="index.html"><img src="simboli-e-ardhmja.png" alt="" width="48" height="48"><span>E Ardhmja e Përbashkët<small>Moderimi i komunitetit</small></span></a><nav class="nav"><a href="komuniteti.html">Komuniteti</a><a href="index.html">Kryefaqja</a></nav></div></header><main class="admin-wrap"><p class="eyebrow">Vetëm për vullnetarët e autorizuar</p><h1>Shqyrtimi i sinjalizimeve</h1><p class="muted">Kjo faqe nuk është e lidhur në menu. Hyrja kërkon token-in privat të moderimit. Mos përdor pajisje publike dhe mos e ndaj token-in në mesazhe ose dokumente të hapura.</p><section class="admin-panel"><label for="admin-token"><strong>Token-i i moderimit</strong></label><input id="admin-token" type="password" autocomplete="off" placeholder="Vendos token-in privat"><label for="status-filter"><strong>Filtro sipas statusit</strong></label><select id="status-filter"><option value="pending">Në pritje</option><option value="needs_info">Kërkohet informacion</option><option value="approved">Të miratuara</option><option value="rejected">Të refuzuara</option><option value="all">Të gjitha</option></select><button class="btn dark" id="load-reports" type="button">Ngarko sinjalizimet</button><p id="admin-message" class="muted" role="status"></p></section><section class="admin-panel"><div id="report-list"><p class="muted">Sinjalizimet do të shfaqen këtu pas hyrjes.</p></div></section><section class="admin-panel"><h2>Lista e mbështetësve</h2><p class="muted">Të dhëna private. Shkarkoji ose përdori vetëm për qëllimet e pranuara nga personat.</p><label for="supporter-status"><strong>Statusi</strong></label><select id="supporter-status"><option value="active">Aktivë</option><option value="unsubscribed">Çregjistruar</option><option value="all">Të gjithë</option></select><button class="btn dark" id="load-supporters" type="button">Ngarko kontaktet</button> <button class="btn" id="export-supporters" type="button" disabled>Eksporto CSV</button><p id="supporter-admin-message" class="muted" role="status"></p><div id="supporter-list"></div></section></main><script src="community-config.js"></script><script>(()=>{const config=window.EAP_COMMUNITY_CONFIG||{},api=(config.apiBase||"").replace(/\/$/,""),token=document.getElementById("admin-token"),message=document.getElementById("admin-message"),list=document.getElementById("report-list"),status=document.getElementById("status-filter");const headers=()=>({Authorization:"Bearer "+token.value});const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n;};async function load(){if(!api||api.includes("REPLACE-WITH")){message.textContent="Konfiguro fillimisht URL-në e Worker-it.";return;}if(!token.value){message.textContent="Vendos token-in.";return;}message.textContent="Duke ngarkuar…";list.replaceChildren();try{const r=await fetch(api+"/api/admin/reports?status="+encodeURIComponent(status.value),{headers:headers()}),data=await r.json();if(!r.ok)throw new Error(data.error||"Gabim");if(!data.reports.length)list.append(el("p","Nuk ka sinjalizime në këtë kategori.","muted"));for(const report of data.reports){const item=el("article",undefined,"admin-item");item.append(el("div",report.category+" · "+report.area,"admin-status"),el("small","Marrë: "+new Date(report.created_at).toLocaleString("sq-AL")+" · Status: "+report.status,"muted"));if(report.event_date)item.append(el("p","Data e episodit: "+report.event_date));if(report.location_shared&&Number.isFinite(Number(report.latitude))&&Number.isFinite(Number(report.longitude))){const coords=Number(report.latitude)+", "+Number(report.longitude);item.append(el("p","Koordinatat e ndara: "+coords));const map=el("a","Hap vendndodhjen në hartë");map.href="https://www.openstreetmap.org/?mlat="+encodeURIComponent(report.latitude)+"&mlon="+encodeURIComponent(report.longitude)+"#map=17/"+encodeURIComponent(report.latitude)+"/"+encodeURIComponent(report.longitude);map.target="_blank";map.rel="noopener noreferrer";item.append(map);}item.append(el("p",report.description));if(report.has_attachment){const download=el("button","Shkarko bashkëngjitjen");download.type="button";download.addEventListener("click",async()=>{const a=await fetch(api+"/api/admin/reports/"+report.id+"/attachment",{headers:headers()});if(!a.ok){message.textContent="Shkarkimi nuk pati sukses.";return;}const blob=await a.blob(),u=URL.createObjectURL(blob),link=el("a","Shkarko");link.href=u;link.download="bashkengjitje-segnalizimi";link.click();setTimeout(()=>URL.revokeObjectURL(u),1000);});item.append(download);}const actions=el("div",undefined,"admin-actions");for(const [value,label] of [["approved","Mirato"],["needs_info","Kërko informacion"],["rejected","Refuzo"]]){const b=el("button",label);b.type="button";b.addEventListener("click",async()=>{b.disabled=true;try{const response=await fetch(api+"/api/admin/reports/"+report.id,{method:"PATCH",headers:{...headers(),"Content-Type":"application/json"},body:JSON.stringify({status:value})}),result=await response.json();if(!response.ok)throw new Error(result.error||"Gabim");await load();}catch(e){message.textContent=e.message;b.disabled=false;}});actions.append(b);}item.append(actions);list.append(item);}message.textContent="Sinjalizime të ngarkuara: "+data.reports.length;}catch(e){message.textContent=e.message;list.replaceChildren();}}document.getElementById("load-reports").addEventListener("click",load);async function loadSupporters(){const target=document.getElementById("supporter-list"),msg=document.getElementById("supporter-admin-message");if(!token.value){msg.textContent="Vendos token-in e moderimit.";return;}msg.textContent="Duke ngarkuar…";target.replaceChildren();try{const r=await fetch(api+"/api/admin/members?status="+encodeURIComponent(document.getElementById("supporter-status").value),{headers:headers()}),data=await r.json();if(!r.ok)throw new Error(data.error||"Gabim");window.currentSupporters=data.supporters||[];if(!window.currentSupporters.length)target.append(el("p","Nuk ka kontakte në këtë kategori.","muted"));for(const person of window.currentSupporters){const item=el("article",undefined,"admin-item");item.append(el("strong",person.full_name),el("p",person.locality+" · "+person.email+(person.phone?" · "+person.phone:"")),el("small","Kontakt: "+(person.preferred_contact==="whatsapp"?"WhatsApp":"Email")+" · Pëlqimi: "+person.consented_at+" · Status: "+person.status,"muted"));const actions=el("div",undefined,"admin-actions");const toggle=el("button",person.status==="active"?"Çregjistro":"Riaktivizo");toggle.type="button";toggle.addEventListener("click",async()=>{toggle.disabled=true;try{const x=await fetch(api+"/api/admin/members/"+person.id,{method:"PATCH",headers:{...headers(),"Content-Type":"application/json"},body:JSON.stringify({status:person.status==="active"?"unsubscribed":"active"})}),v=await x.json();if(!x.ok)throw new Error(v.error||"Gabim");await loadSupporters();}catch(e){msg.textContent=e.message;toggle.disabled=false;}});actions.append(toggle);item.append(actions);target.append(item);}document.getElementById("export-supporters").disabled=!window.currentSupporters.length;msg.textContent="Kontakte të ngarkuara: "+window.currentSupporters.length;}catch(e){msg.textContent=e.message;}}
-document.getElementById("load-supporters").addEventListener("click",loadSupporters);
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#102019">
+<title>Administrimi | E Ardhmja e Përbashkët</title>
+<link rel="icon" href="simboli-e-ardhmja.png">
+<link rel="stylesheet" href="style.css">
+<style>
+:root{--ad-ink:#172821;--ad-muted:#718078;--ad-line:#e2e8e2;--ad-paper:#f4f6f2;--ad-green:#254b39;--ad-lime:#d9e8b5;--ad-rust:#a65338;--ad-white:#fff}
+body{background:var(--ad-paper);color:var(--ad-ink)}
+.admin-layout{min-height:100vh;display:grid;grid-template-columns:252px minmax(0,1fr)}
+.admin-sidebar{position:sticky;top:0;height:100vh;background:#102019;color:#eef2ec;padding:24px 16px;display:flex;flex-direction:column}
+.admin-brand{display:flex;align-items:center;gap:11px;padding:3px 9px 26px;color:#fff;text-decoration:none;border-bottom:1px solid #34463b}
+.admin-brand img{width:42px;height:42px;object-fit:contain;background:#fff;border-radius:50%;padding:3px}
+.admin-brand strong{display:block;font-size:13px;line-height:1.3}
+.admin-brand small{display:block;color:#aab7ad;font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin-top:3px}
+.admin-side-label{margin:27px 10px 10px;color:#829288;font-size:10px;font-weight:800;letter-spacing:.15em;text-transform:uppercase}
+.admin-nav{display:grid;gap:5px}
+.admin-nav button{display:flex;align-items:center;gap:12px;width:100%;border:0;border-radius:8px;padding:12px 13px;background:transparent;color:#c8d2ca;text-align:left;font:650 13px system-ui;cursor:pointer}
+.admin-nav button:hover{background:#1b3025;color:#fff}
+.admin-nav button[aria-current=page]{background:#d9e8b5;color:#172821}
+.admin-nav .nav-icon{width:20px;text-align:center;font-size:16px}
+.admin-side-note{margin-top:auto;padding:14px 12px;border:1px solid #34463b;border-radius:9px;color:#b8c4bb;font-size:11px;line-height:1.55}
+.admin-side-note strong{display:block;color:#e9efe9;margin-bottom:4px}
+.admin-main{min-width:0}
+.admin-topbar{height:70px;background:#fff;border-bottom:1px solid var(--ad-line);display:flex;align-items:center;justify-content:space-between;padding:0 clamp(18px,3vw,42px);gap:16px}
+.admin-topbar-left{display:flex;align-items:center;gap:12px}
+.admin-topbar-label{font-size:12px;color:var(--ad-muted)}
+.admin-topbar-label strong{display:block;color:var(--ad-ink);font-size:13px}
+.admin-topbar-actions{display:flex;align-items:center;gap:12px}
+.admin-secure{display:inline-flex;align-items:center;gap:7px;color:#45634e;font-size:11px;font-weight:750}
+.admin-secure:before{content:"";width:7px;height:7px;background:#65a56c;border-radius:50%}
+.admin-logout{border:1px solid var(--ad-line);background:#fff;color:var(--ad-ink);padding:8px 13px;border-radius:7px;font:700 12px system-ui;cursor:pointer}
+.admin-content{width:min(1320px,100%);margin:auto;padding:32px clamp(18px,3vw,42px) 54px}
+.admin-page-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:25px}
+.admin-kicker{margin:0 0 7px;color:var(--ad-rust);font-size:10px;font-weight:850;letter-spacing:.16em;text-transform:uppercase}
+.admin-page-heading h1{font-size:clamp(27px,3vw,36px);letter-spacing:-.045em;margin:0 0 5px}
+.admin-page-heading p{margin:0;color:var(--ad-muted);font-size:13px}
+.admin-date{color:var(--ad-muted);font-size:11px;white-space:nowrap}
+.admin-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:20px}
+.admin-stat{background:#fff;border:1px solid var(--ad-line);border-radius:11px;padding:17px 18px;min-width:0}
+.admin-stat-top{display:flex;align-items:center;justify-content:space-between;gap:8px;color:var(--ad-muted);font-size:11px;font-weight:700}
+.admin-stat-icon{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:#eef3e8;color:#385b43;font-size:15px}
+.admin-stat-value{display:block;margin-top:12px;font-size:30px;font-weight:800;letter-spacing:-.05em;line-height:1.1}
+.admin-stat-foot{display:block;margin-top:6px;color:var(--ad-muted);font-size:10px}
+.admin-columns{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,.8fr);gap:16px}
+.admin-panel{background:#fff;border:1px solid var(--ad-line);border-radius:11px;min-width:0}
+.admin-panel-head{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:17px 19px;border-bottom:1px solid var(--ad-line)}
+.admin-panel-head h2{font-size:14px;letter-spacing:-.02em;margin:0}
+.admin-panel-head p{margin:4px 0 0;color:var(--ad-muted);font-size:11px}
+.admin-text-link{border:0;background:transparent;color:#45634e;font:750 11px system-ui;cursor:pointer}
+.admin-list{padding:0 19px}
+.admin-list-row{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;padding:14px 0;border-bottom:1px solid #edf0ec}
+.admin-list-row:last-child{border-bottom:0}
+.admin-list-row strong{display:block;font-size:12px}
+.admin-list-row small{display:block;margin-top:4px;color:var(--ad-muted);font-size:10px}
+.admin-empty{padding:26px 18px;text-align:center;color:var(--ad-muted);font-size:12px}
+.admin-status{display:inline-flex;align-items:center;gap:5px;padding:5px 8px;border-radius:20px;background:#f0f2ee;color:#59665e;font-size:9px;font-weight:800;white-space:nowrap}
+.admin-status.pending{background:#fff3df;color:#8b5c19}
+.admin-status.approved,.admin-status.active{background:#e9f4e8;color:#3b7045}
+.admin-status.needs_info{background:#eaf1fa;color:#42638d}
+.admin-status.rejected,.admin-status.unsubscribed{background:#f9eae6;color:#98533f}
+.admin-view{display:none}
+.admin-view.active{display:block}
+.admin-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:15px 18px;border-bottom:1px solid var(--ad-line)}
+.admin-toolbar-left,.admin-toolbar-right{display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.admin-control{min-height:37px;border:1px solid var(--ad-line);border-radius:7px;background:#fff;color:var(--ad-ink);padding:8px 11px;font:12px system-ui;outline:none}
+.admin-control:focus{border-color:#77916f;box-shadow:0 0 0 3px #dce8d7}
+.admin-search{width:min(290px,65vw)}
+.admin-button{min-height:36px;border:1px solid #254b39;border-radius:7px;background:#254b39;color:#fff;padding:8px 13px;font:750 11px system-ui;cursor:pointer}
+.admin-button:hover{background:#183b2a}
+.admin-button.secondary{background:#fff;color:#254b39;border-color:var(--ad-line)}
+.admin-button:disabled{opacity:.45;cursor:not-allowed}
+.admin-table-wrap{overflow:auto}
+.admin-table{width:100%;border-collapse:collapse;min-width:650px}
+.admin-table th{text-align:left;padding:12px 16px;color:var(--ad-muted);background:#fafbf9;font-size:9px;font-weight:850;letter-spacing:.1em;text-transform:uppercase;white-space:nowrap}
+.admin-table td{padding:13px 16px;border-top:1px solid #edf0ec;font-size:11px;vertical-align:middle}
+.admin-table td strong{display:block;font-size:12px}
+.admin-table td small{display:block;margin-top:3px;color:var(--ad-muted);font-size:10px}
+.admin-table .actions{display:flex;gap:6px;flex-wrap:wrap}
+.admin-table .actions button{border:1px solid var(--ad-line);background:#fff;border-radius:6px;padding:6px 8px;color:var(--ad-ink);font:700 10px system-ui;cursor:pointer}
+.admin-table .actions button:hover{border-color:#8da18d}
+.admin-report-list{display:grid;gap:12px;padding:16px}
+.admin-report{border:1px solid var(--ad-line);border-radius:9px;padding:16px}
+.admin-report-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.admin-report h3{font-size:14px;margin:0 0 5px}
+.admin-report-meta{color:var(--ad-muted);font-size:10px}
+.admin-report-description{margin:12px 0;color:#46554c;font-size:12px;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere}
+.admin-report-extra{display:flex;gap:12px;flex-wrap:wrap;color:var(--ad-muted);font-size:10px;margin:8px 0}
+.admin-report-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:13px;padding-top:12px;border-top:1px solid #edf0ec}
+.admin-report-actions button{border:1px solid var(--ad-line);border-radius:6px;background:#fff;padding:7px 10px;font:750 10px system-ui;cursor:pointer}
+.admin-report-actions button.primary{background:#254b39;border-color:#254b39;color:#fff}
+.admin-report-actions button.danger{color:#99533e}
+.admin-message{margin:12px 0 0;color:var(--ad-muted);font-size:11px}
+.admin-message.error{color:#a13e32}
+.admin-message.success{color:#3b7045}
+.admin-login-wrap{min-height:calc(100vh - 70px);display:grid;place-items:center;padding:30px 18px}
+.admin-login{width:min(440px,100%);background:#fff;border:1px solid var(--ad-line);border-radius:13px;padding:28px;box-shadow:0 18px 50px #1728210d}
+.admin-login-mark{display:grid;place-items:center;width:44px;height:44px;border-radius:11px;background:#eaf0e4;color:#355b40;font-size:20px;margin-bottom:20px}
+.admin-login h1{font-size:25px;margin:0 0 8px;letter-spacing:-.04em}
+.admin-login p{margin:0 0 19px;color:var(--ad-muted);font-size:12px}
+.admin-login label{display:block;margin-bottom:6px;font-size:11px;font-weight:800}
+.admin-login input{width:100%;height:43px;padding:10px 12px;border:1px solid var(--ad-line);border-radius:7px;font:13px system-ui;margin-bottom:12px}
+.admin-login .admin-button{width:100%;height:42px}
+.admin-login-note{margin-top:15px!important;font-size:10px!important}
+.admin-mobile-brand{display:none}
+@media(max-width:1050px){.admin-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-columns{grid-template-columns:1fr}}
+@media(max-width:760px){.admin-layout{grid-template-columns:1fr}.admin-sidebar{position:sticky;top:0;z-index:20;height:auto;padding:9px 13px 8px}.admin-brand{padding:0 3px 8px;border:0}.admin-brand img{width:32px;height:32px}.admin-brand strong{font-size:11px}.admin-brand small{font-size:8px}.admin-side-label,.admin-side-note{display:none}.admin-nav{display:flex;gap:5px;overflow-x:auto;padding:4px 0 1px}.admin-nav button{width:auto;flex:0 0 auto;padding:8px 10px;font-size:11px;white-space:nowrap}.admin-nav .nav-icon{width:auto}.admin-topbar{height:54px;padding:0 16px}.admin-content{padding:23px 15px 40px}.admin-page-heading{align-items:flex-start;flex-direction:column;gap:6px}.admin-date{white-space:normal}.admin-login-wrap{min-height:calc(100vh - 120px)}}
+@media(max-width:480px){.admin-grid{gap:8px}.admin-stat{padding:13px}.admin-stat-value{font-size:25px}.admin-stat-top{font-size:10px}.admin-stat-icon{width:26px;height:26px}.admin-toolbar{align-items:stretch}.admin-toolbar-left,.admin-toolbar-right{width:100%}.admin-search{width:100%;flex:1}.admin-toolbar select{flex:1;min-width:0}.admin-panel-head{padding:14px}.admin-list{padding:0 14px}.admin-report-list{padding:10px}.admin-report{padding:13px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="admin-layout">
+<aside class="admin-sidebar">
+<a class="admin-brand" href="index.html"><img src="simboli-e-ardhmja.png" alt=""><span><strong>E Ardhmja e Përbashkët</strong><small>Paneli i administrimit</small></span></a>
+<div class="admin-side-label">Workspace</div>
+<nav class="admin-nav" aria-label="Navigimi administrativ">
+<button type="button" data-view="dashboard" aria-current="page"><span class="nav-icon">▦</span> Përmbledhje</button>
+<button type="button" data-view="reports"><span class="nav-icon">▤</span> Sinjalizimet</button>
+<button type="button" data-view="supporters"><span class="nav-icon">♧</span> Mbështetësit</button>
+</nav>
+<div class="admin-side-note"><strong>Hapësirë private</strong>Ky panel është vetëm për administrimin e brendshëm. Mos e hap në pajisje publike.</div>
+</aside>
+<main class="admin-main">
+<header class="admin-topbar">
+<div class="admin-topbar-left"><div class="admin-topbar-label"><strong>Administrimi i komunitetit</strong><span id="topbar-context">Përmbledhje</span></div></div>
+<div class="admin-topbar-actions"><span class="admin-secure" id="secure-label">Hyrje e mbrojtur</span><button class="admin-logout" id="logout" type="button" hidden>Dil nga paneli</button></div>
+</header>
+<section class="admin-login-wrap" id="login-view">
+<div class="admin-login">
+<div class="admin-login-mark">⌑</div>
+<p class="admin-kicker">Hyrje administrative</p>
+<h1>Mirë se u ktheve</h1>
+<p>Vendos token-in privat për të hyrë në panelin e administrimit të komunitetit.</p>
+<form id="login-form">
+<label for="admin-token">Token administrativ</label>
+<input id="admin-token" type="password" autocomplete="current-password" placeholder="Vendos token-in" required>
+<button class="admin-button" id="login-button" type="submit">Hyr në panel</button>
+</form>
+<p class="admin-login-note">Token-i përdoret vetëm gjatë kësaj seance dhe nuk ruhet në shfletues.</p>
+<p class="admin-message" id="login-message" role="status"></p>
+</div>
+</section>
+<div id="app-view" hidden>
+<div class="admin-content">
+<section class="admin-view active" id="view-dashboard">
+<div class="admin-page-heading"><div><p class="admin-kicker">Qendra e kontrollit</p><h1>Përmbledhje</h1><p>Gjendja aktuale e komunitetit dhe aktivitetet që kërkojnë vëmendje.</p></div><div class="admin-date" id="last-updated"></div></div>
+<div class="admin-grid">
+<div class="admin-stat"><div class="admin-stat-top"><span>Në pritje</span><span class="admin-stat-icon">◷</span></div><strong class="admin-stat-value" id="stat-pending">—</strong><small class="admin-stat-foot">Sinjalizime për shqyrtim</small></div>
+<div class="admin-stat"><div class="admin-stat-top"><span>Kërkojnë informacion</span><span class="admin-stat-icon">?</span></div><strong class="admin-stat-value" id="stat-needs">—</strong><small class="admin-stat-foot">Sinjalizime në ndjekje</small></div>
+<div class="admin-stat"><div class="admin-stat-top"><span>Të miratuara</span><span class="admin-stat-icon">✓</span></div><strong class="admin-stat-value" id="stat-approved">—</strong><small class="admin-stat-foot">Sinjalizime të publikuara</small></div>
+<div class="admin-stat"><div class="admin-stat-top"><span>Mbështetës aktivë</span><span class="admin-stat-icon">♧</span></div><strong class="admin-stat-value" id="stat-supporters">—</strong><small class="admin-stat-foot">Persona të regjistruar aktivë</small></div>
+</div>
+<div class="admin-columns">
+<section class="admin-panel"><div class="admin-panel-head"><div><h2>Sinjalizimet e fundit</h2><p>Rastet që presin vëmendje</p></div><button class="admin-text-link" type="button" data-go="reports">Shiko të gjitha →</button></div><div class="admin-list" id="dashboard-reports"><div class="admin-empty">Duke ngarkuar të dhënat…</div></div></section>
+<section class="admin-panel"><div class="admin-panel-head"><div><h2>Gjendja e komunitetit</h2><p>Përmbledhje e regjistrimeve</p></div></div><div class="admin-list" id="dashboard-community"><div class="admin-empty">Duke ngarkuar…</div></div></section>
+</div>
+</section>
+<section class="admin-view" id="view-reports">
+<div class="admin-page-heading"><div><p class="admin-kicker">Moderimi</p><h1>Sinjalizimet</h1><p>Shqyrto raportimet, kontrollo vendndodhjen e ndarë dhe përditëso statusin.</p></div></div>
+<div class="admin-panel">
+<div class="admin-toolbar"><div class="admin-toolbar-left"><input class="admin-control admin-search" id="report-search" type="search" placeholder="Kërko sipas zonës ose përshkrimit…" aria-label="Kërko sinjalizime"><select class="admin-control" id="report-filter" aria-label="Filtro sipas statusit"><option value="all">Të gjitha statuset</option><option value="pending">Në pritje</option><option value="needs_info">Kërkohet informacion</option><option value="approved">Të miratuara</option><option value="rejected">Të refuzuara</option></select></div><div class="admin-toolbar-right"><button class="admin-button secondary" id="refresh-reports" type="button">↻ Rifresko</button></div></div>
+<div class="admin-report-list" id="report-list"><div class="admin-empty">Nuk ka të dhëna të ngarkuara.</div></div>
+</div><p class="admin-message" id="report-message" role="status"></p>
+</section>
+<section class="admin-view" id="view-supporters">
+<div class="admin-page-heading"><div><p class="admin-kicker">Regjistri i komunitetit</p><h1>Mbështetësit</h1><p>Menaxho regjistrimet dhe preferencat e kontaktit. Të dhënat janë private.</p></div></div>
+<div class="admin-panel">
+<div class="admin-toolbar"><div class="admin-toolbar-left"><input class="admin-control admin-search" id="supporter-search" type="search" placeholder="Kërko emër, email ose vendbanim…" aria-label="Kërko mbështetës"><select class="admin-control" id="supporter-filter" aria-label="Filtro sipas statusit"><option value="all">Të gjithë</option><option value="active">Aktivë</option><option value="unsubscribed">Të çregjistruar</option></select></div><div class="admin-toolbar-right"><button class="admin-button secondary" id="refresh-supporters" type="button">↻ Rifresko</button><button class="admin-button" id="export-supporters" type="button" disabled>↓ Eksporto CSV</button></div></div>
+<div class="admin-table-wrap"><table class="admin-table"><thead><tr><th>Mbështetësi</th><th>Vendbanimi</th><th>Kontakti</th><th>Preferenca</th><th>Regjistruar</th><th>Statusi</th><th>Veprime</th></tr></thead><tbody id="supporter-list"><tr><td colspan="7" class="admin-empty">Nuk ka të dhëna të ngarkuara.</td></tr></tbody></table></div>
+</div><p class="admin-message" id="supporter-message" role="status"></p>
+</section>
+</div>
+</div>
+</main>
+</div>
+<script src="community-config.js"></script>
+<script>
+(()=> {
+"use strict";
+const config=window.EAP_COMMUNITY_CONFIG||{};
+const api=(config.apiBase||"").replace(/\/$/,"");
+const $=id=>document.getElementById(id);
+const state={token:"",reports:[],supporters:[],view:"dashboard",loadedReports:false,loadedSupporters:false};
+const statusLabels={pending:"Në pritje",needs_info:"Kërkon informacion",approved:"Miratuar",rejected:"Refuzuar",active:"Aktiv",unsubscribed:"Çregjistruar"};
+function node(tag,text,className){const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(className)n.className=className;return n;}
+function setMessage(id,text,type){const n=$(id);n.textContent=text||"";n.className="admin-message"+(type?" "+type:"");}
+function authHeaders(json=false){const h={Authorization:"Bearer "+state.token};if(json)h["Content-Type"]="application/json";return h;}
+async function request(path,options={}){if(!api||api.includes("REPLACE-WITH"))throw new Error("Adresa e API-së nuk është konfiguruar.");const response=await fetch(api+path,{...options,headers:{...authHeaders(Boolean(options.body)),...(options.headers||{})}});let data={};try{data=await response.json();}catch{}if(response.status===401){logout();throw new Error("Sesioni nuk është i vlefshëm. Hyr përsëri.");}if(!response.ok)throw new Error(data.error||"Kërkesa nuk u krye.");return data;}
+function showView(view){state.view=view;document.querySelectorAll(".admin-view").forEach(v=>v.classList.toggle("active",v.id==="view-"+view));document.querySelectorAll(".admin-nav button").forEach(b=>{if(b.dataset.view===view)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current");});$("topbar-context").textContent=({dashboard:"Përmbledhje",reports:"Sinjalizimet",supporters:"Mbështetësit"})[view];if(view==="reports"&&!state.loadedReports)loadReports();if(view==="supporters"&&!state.loadedSupporters)loadSupporters();}
+function logout(){state.token="";state.reports=[];state.supporters=[];state.loadedReports=false;state.loadedSupporters=false;$("admin-token").value="";$("app-view").hidden=true;$("login-view").hidden=false;$("logout").hidden=true;$("secure-label").textContent="Hyrje e mbrojtur";$("dashboard-reports").replaceChildren(node("div","Hyr për të parë aktivitetin.","admin-empty"));$("dashboard-community").replaceChildren(node("div","Hyr për të parë të dhënat.","admin-empty"));$("report-list").replaceChildren(node("div","Nuk ka të dhëna të ngarkuara.","admin-empty"));$("supporter-list").replaceChildren();$("export-supporters").disabled=true;setMessage("login-message","");}
+function statusBadge(status){return node("span",statusLabels[status]||status,"admin-status "+status);}
+async function login(event){event.preventDefault();const value=$("admin-token").value.trim();if(!value)return;state.token=value;$("login-button").disabled=true;$("login-button").textContent="Duke verifikuar…";setMessage("login-message","");try{await loadDashboard();$("login-view").hidden=true;$("app-view").hidden=false;$("logout").hidden=false;$("secure-label").textContent="Sesioni aktiv";showView("dashboard");}catch(error){state.token="";setMessage("login-message",error.message,"error");}finally{$("login-button").disabled=false;$("login-button").textContent="Hyr në panel";}}
+async function loadDashboard(){const [pending,needs,approved,members]=await Promise.all([request("/api/admin/reports?status=pending"),request("/api/admin/reports?status=needs_info"),request("/api/admin/reports?status=approved"),request("/api/admin/members?status=all")]);state.reports=[...(pending.reports||[]),...(needs.reports||[]),...(approved.reports||[])];state.supporters=members.supporters||[];state.loadedReports=false;state.loadedSupporters=true;const active=state.supporters.filter(p=>p.status==="active").length;const unsub=state.supporters.length-active;$("stat-pending").textContent=(pending.reports||[]).length;$("stat-needs").textContent=(needs.reports||[]).length;$("stat-approved").textContent=(approved.reports||[]).length;$("stat-supporters").textContent=active;$("last-updated").textContent="Përditësuar: "+new Date().toLocaleString("sq-AL");renderDashboard(pending.reports||[] ,active,unsub);}
+function renderDashboard(pending,active,unsub){const recent=[...pending].sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at))).slice(0,5);const target=$("dashboard-reports");target.replaceChildren();if(!recent.length)target.append(node("div","Nuk ka sinjalizime në pritje. Gjithçka është e përditësuar.","admin-empty"));for(const r of recent){const row=node("div",undefined,"admin-list-row"),left=node("div"),right=node("div");left.append(node("strong",r.category+" · "+r.area),node("small",formatDate(r.created_at)));right.append(statusBadge(r.status));row.append(left,right);target.append(row);}const community=$("dashboard-community");community.replaceChildren();for(const [label,value] of [["Mbështetës aktivë",active],["Të çregjistruar",unsub],["Gjithsej në regjistër",state.supporters.length]]){const row=node("div",undefined,"admin-list-row");row.append(node("strong",label),node("strong",String(value)));community.append(row);}const note=node("p","Numrat pasqyrojnë të dhënat e kthyera nga API-ja (deri në kufijtë e saj aktualë).","admin-message");community.append(note);}
+function formatDate(value){if(!value)return "—";const d=new Date(value);return Number.isNaN(d.getTime())?String(value):d.toLocaleString("sq-AL",{dateStyle:"medium",timeStyle:"short"});}
+async function loadReports(){setMessage("report-message","Duke ngarkuar sinjalizimet…");$("report-list").replaceChildren(node("div","Duke ngarkuar…","admin-empty"));try{const data=await request("/api/admin/reports?status=all");state.reports=data.reports||[];state.loadedReports=true;renderReports();setMessage("report-message","U ngarkuan "+state.reports.length+" sinjalizime.","success");}catch(e){setMessage("report-message",e.message,"error");$("report-list").replaceChildren(node("div",e.message,"admin-empty"));}}
+function renderReports(){const target=$("report-list");target.replaceChildren();const query=$("report-search").value.trim().toLocaleLowerCase("sq");const filter=$("report-filter").value;const rows=state.reports.filter(r=>(filter==="all"||r.status===filter)&&(!query||[r.category,r.area,r.description,r.public_id].some(v=>String(v||"").toLocaleLowerCase("sq").includes(query)))).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));if(!rows.length){target.append(node("div","Nuk u gjetën sinjalizime për këtë filtër.","admin-empty"));return;}for(const report of rows){const card=node("article",undefined,"admin-report"),top=node("div",undefined,"admin-report-top"),heading=node("div");heading.append(node("h3",report.category+" · "+report.area),node("div","Marrë më "+formatDate(report.created_at)+" · Referenca "+report.public_id,"admin-report-meta"));top.append(heading,statusBadge(report.status));card.append(top);if(report.event_date)card.append(node("div","Data e episodit: "+report.event_date,"admin-report-extra"));card.append(node("p",report.description,"admin-report-description"));if(report.location_shared&&Number.isFinite(Number(report.latitude))&&Number.isFinite(Number(report.longitude))){const link=node("a","Hap vendndodhjen në hartë");link.href="https://www.openstreetmap.org/?mlat="+encodeURIComponent(report.latitude)+"&mlon="+encodeURIComponent(report.longitude)+"#map=17/"+encodeURIComponent(report.latitude)+"/"+encodeURIComponent(report.longitude);link.target="_blank";link.rel="noopener noreferrer";const extra=node("div",undefined,"admin-report-extra");extra.append(node("span","Koordinatat: "+report.latitude+", "+report.longitude),link);card.append(extra);}if(report.has_attachment){const download=node("button","Shkarko bashkëngjitjen","admin-button secondary");download.type="button";download.addEventListener("click",()=>downloadAttachment(report));card.append(download);}const actions=node("div",undefined,"admin-report-actions");for(const [value,label,cls] of [["approved","Mirato","primary"],["needs_info","Kërko informacion",""],["rejected","Refuzo","danger"]]){if(report.status===value)continue;const button=node("button",label,cls);button.type="button";button.addEventListener("click",()=>updateReport(report.id,value,button));actions.append(button);}if(actions.childElementCount)card.append(actions);target.append(card);}}
+async function updateReport(id,status,button){button.disabled=true;try{await request("/api/admin/reports/"+id,{method:"PATCH",body:JSON.stringify({status})});await loadReports();await refreshDashboardStats();}catch(e){setMessage("report-message",e.message,"error");button.disabled=false;}}
+async function downloadAttachment(report){try{const response=await fetch(api+"/api/admin/reports/"+report.id+"/attachment",{headers:authHeaders()});if(response.status===401){logout();throw new Error("Sesioni ka përfunduar.");}if(!response.ok)throw new Error("Shkarkimi nuk pati sukses.");const blob=await response.blob(),url=URL.createObjectURL(blob),a=node("a","");a.href=url;a.download="bashkengjitje-"+report.public_id;a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}catch(e){setMessage("report-message",e.message,"error");}}
+async function refreshDashboardStats(){try{const [p,n,a]=await Promise.all([request("/api/admin/reports?status=pending"),request("/api/admin/reports?status=needs_info"),request("/api/admin/reports?status=approved")]);$("stat-pending").textContent=(p.reports||[]).length;$("stat-needs").textContent=(n.reports||[]).length;$("stat-approved").textContent=(a.reports||[]).length;}catch(e){setMessage("report-message",e.message,"error");}}
+async function loadSupporters(){setMessage("supporter-message","Duke ngarkuar regjistrin…");$("supporter-list").replaceChildren();try{const data=await request("/api/admin/members?status=all");state.supporters=data.supporters||[];state.loadedSupporters=true;renderSupporters();setMessage("supporter-message","U ngarkuan "+state.supporters.length+" kontakte.","success");}catch(e){setMessage("supporter-message",e.message,"error");const tr=node("tr"),td=node("td",e.message,"admin-empty");td.colSpan=7;tr.append(td);$("supporter-list").append(tr);}}
+function renderSupporters(){const target=$("supporter-list");target.replaceChildren();const query=$("supporter-search").value.trim().toLocaleLowerCase("sq"),filter=$("supporter-filter").value;const rows=state.supporters.filter(p=>(filter==="all"||p.status===filter)&&[p.full_name,p.email,p.locality,p.phone].some(v=>String(v||"").toLocaleLowerCase("sq").includes(query)));if(!rows.length){const tr=node("tr"),td=node("td","Nuk u gjetën kontakte.","admin-empty");td.colSpan=7;tr.append(td);target.append(tr);}for(const p of rows){const tr=node("tr"),name=node("td"),locality=node("td",p.locality),contact=node("td"),pref=node("td",p.preferred_contact==="whatsapp"?"WhatsApp":"Email"),created=node("td",formatDate(p.created_at)),status=node("td"),actions=node("td"),actionWrap=node("div",undefined,"actions");name.append(node("strong",p.full_name),node("small","Pëlqimi: "+formatDate(p.consented_at)));contact.append(node("strong",p.email),node("small",p.phone||"Pa numër telefoni"));status.append(statusBadge(p.status));const toggle=node("button",p.status==="active"?"Çregjistro":"Riaktivizo");toggle.type="button";toggle.addEventListener("click",()=>toggleSupporter(p,toggle));actionWrap.append(toggle);actions.append(actionWrap);tr.append(name,locality,contact,pref,created,status,actions);target.append(tr);} $("export-supporters").disabled=!state.supporters.length;}
+async function toggleSupporter(person,button){button.disabled=true;try{await request("/api/admin/members/"+person.id,{method:"PATCH",body:JSON.stringify({status:person.status==="active"?"unsubscribed":"active"})});await loadSupporters();await refreshSupporterStat();}catch(e){setMessage("supporter-message",e.message,"error");button.disabled=false;}}
+async function refreshSupporterStat(){try{const data=await request("/api/admin/members?status=active");$("stat-supporters").textContent=(data.supporters||[]).length;}catch(e){setMessage("supporter-message",e.message,"error");}}
 function csvCell(value){let text=String(value??"");if(/^[\u0000-\u0020]*[=+\-@]/.test(text))text="'"+text;return '"'+text.replace(/"/g,'""')+'"';}
-document.getElementById("export-supporters").addEventListener("click",()=>{const rows=[["Nome","Località","Email","Telefono","Contatto preferito","Consenso versione","Consenso data","Stato"],...(window.currentSupporters||[]).map(p=>[p.full_name,p.locality,p.email,p.phone||"",p.preferred_contact,p.consent_text_version,p.consented_at,p.status])];const csv=rows.map(row=>row.map(csvCell).join(",")).join("\r\n");const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="eap-supporters.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);});
-})();</script></body></html>
+function exportSupporters(){const rows=[["Emri","Vendbanimi","Email","Telefoni","Preferenca e kontaktit","Versioni i pëlqimit","Data e pëlqimit","Statusi"],...state.supporters.filter(p=>$("supporter-filter").value==="all"||p.status===$("supporter-filter").value).map(p=>[p.full_name,p.locality,p.email,p.phone||"",p.preferred_contact,p.consent_text_version,p.consented_at,p.status])];const csv=rows.map(row=>row.map(csvCell).join(",")).join("\r\n");const blob=new Blob(["\uFEFF",csv],{type:"text/csv;charset=utf-8"}),url=URL.createObjectURL(blob),a=node("a","");a.href=url;a.download="eap-supporters.csv";a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);}
+$("login-form").addEventListener("submit",login);
+$("logout").addEventListener("click",logout);
+document.querySelectorAll(".admin-nav button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
+document.querySelectorAll("[data-go]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.go)));
+$("report-search").addEventListener("input",renderReports);$("report-filter").addEventListener("change",renderReports);$("refresh-reports").addEventListener("click",loadReports);
+$("supporter-search").addEventListener("input",renderSupporters);$("supporter-filter").addEventListener("change",renderSupporters);$("refresh-supporters").addEventListener("click",loadSupporters);$("export-supporters").addEventListener("click",exportSupporters);
+})();
+</script>
+</body>
+</html>
