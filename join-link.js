@@ -1,1 +1,42 @@
-(()=>{const english=(document.documentElement.lang||"").toLowerCase().startsWith("en");const href=english?"/en/join.html":"/komuniteti/bashkohu.html";const nav=document.querySelector(".nav");if(nav&&!nav.querySelector(".site-join-link")){const link=document.createElement("a");link.className="site-join-link";link.href=href;link.textContent=english?"Join the community":"Bëhu pjesë";link.setAttribute("aria-label",english?"Join the E Ardhmja e Përbashkët community":"Bëhu pjesë e komunitetit E Ardhmja e Përbashkët");link.style.fontWeight="800";nav.append(link);}else if(!nav&&!document.querySelector(".site-join-link")){const footer=document.querySelector("footer");if(footer){const link=document.createElement("a");link.className="site-join-link";link.href=href;link.textContent=english?"Join the community":"Bëhu pjesë";footer.append(link);}}})();
+(()=> {
+  const english=(document.documentElement.lang||"").toLowerCase().startsWith("en");
+  const root=english?"/en": "";
+  const nav=document.querySelector(".nav, .home-nav");
+  const labels=english
+    ? [["Home","/en/"],["Territories","/en/territories/"],["Observatory","/en/observatory.html"],["Our requests","/en/requests.html"],["Community","/en/community.html"],["Manifesto","/en/manifesto.html"],["Transparency","/en/transparency.html"],["Join the community","/en/join.html"]]
+    : [["Kryefaqja","/"],["Territori","/territori/"],["Observatori","/observatori.html"],["Kërkesat","/kerkesa.html"],["Komuniteti","/komuniteti.html"],["Manifesti","/manifesti.html"],["Transparenca","/transparenca.html"],["Bëhu pjesë","/komuniteti/bashkohu.html"]];
+  if(nav){
+    const langLabel=english?"SQ":"EN";
+    const langHref=english?"/":"/en/";
+    nav.replaceChildren();
+    for(const [label,href] of labels){
+      const a=document.createElement("a");
+      a.href=href;
+      a.textContent=label;
+      if(label===(english?"Join the community":"Bëhu pjesë")) {
+        a.className="site-join-link";
+        a.setAttribute("aria-label",english?"Join the E Ardhmja e Përbashkët community":"Bëhu pjesë e komunitetit E Ardhmja e Përbashkët");
+      }
+      const current=location.pathname.replace(/index\.html$/,"").replace(/\/$/,"")||"/";
+      const target=href.replace(/index\.html$/,"").replace(/\/$/,"")||"/";
+      if(current===target){a.setAttribute("aria-current","page");}
+      nav.append(a);
+    }
+    const lang=document.createElement("a");
+    lang.href=langHref;
+    lang.textContent=langLabel;
+    lang.lang=english?"sq":"en";
+    lang.className=nav.classList.contains("home-nav")?"home-language":"lang";
+    nav.append(lang);
+  }
+  const main=document.querySelector("main");
+  if(main&&!document.querySelector(".skip, .home-skip")){
+    const skip=document.createElement("a");
+    skip.className=document.body.classList.contains("home-page")?"home-skip":"skip";
+    skip.href="#"+(main.id||"main");
+    skip.textContent=english?"Skip to content":"Kalo te përmbajtja";
+    if(!main.id)main.id="main";
+    document.body.insertBefore(skip,document.body.firstChild);
+  }
+  document.querySelectorAll(".menu-toggle").forEach(button=>button.remove());
+})();
