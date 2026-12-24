@@ -7,7 +7,35 @@
     : [["Kryefaqja","/"],["Territori","/territori/"],["Observatori","/observatori.html"],["Kërkesat","/kerkesa.html"],["Komuniteti","/komuniteti.html"],["Manifesti","/manifesti.html"],["Transparenca","/transparenca.html"],["Bëhu pjesë","/komuniteti/bashkohu.html"]];
   if(nav){
     const langLabel=english?"SQ":"EN";
-    const langHref=english?"/":"/en/";
+    const path=location.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
+    const equivalents={
+      "/":"/en/",
+      "/territori":"/en/territories/",
+      "/observatori.html":"/en/observatory.html",
+      "/kerkesa.html":"/en/requests.html",
+      "/komuniteti.html":"/en/community.html",
+      "/manifesti.html":"/en/manifesto.html",
+      "/transparenca.html":"/en/transparency.html",
+      "/komuniteti/bashkohu.html":"/en/join.html",
+      "/en":"/",
+      "/en/territories":"/territori/",
+      "/en/observatory.html":"/observatori.html",
+      "/en/requests.html":"/kerkesa.html",
+      "/en/community.html":"/komuniteti.html",
+      "/en/manifesto.html":"/manifesti.html",
+      "/en/transparency.html":"/transparenca.html",
+      "/en/join.html":"/komuniteti/bashkohu.html"
+    };
+    const territoryMatch=path.match(english
+      ? /^\/en\/territories\/([a-z0-9-]+)$/
+      : /^\/territori\/([a-z0-9-]+)$/);
+    let langHref=equivalents[path];
+    if(!langHref && territoryMatch){
+      langHref=english
+        ? `/territori/${territoryMatch[1]}/`
+        : `/en/territories/${territoryMatch[1]}/`;
+    }
+    if(!langHref)langHref=english?"/":"/en/";
     nav.replaceChildren();
     for(const [label,href] of labels){
       const a=document.createElement("a");
