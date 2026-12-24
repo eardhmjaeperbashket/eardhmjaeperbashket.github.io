@@ -10,14 +10,14 @@
     const path=location.pathname.replace(/index\\.html$/, "").replace(/\\/$/, "") || "/";
     const equivalents={
       "/":"/en/",
-      "/territori/":"/en/territories/",
+      "/territori":"/en/territories/",
       "/observatori.html":"/en/observatory.html",
       "/kerkesa.html":"/en/requests.html",
       "/komuniteti.html":"/en/community.html",
       "/manifesti.html":"/en/manifesto.html",
       "/transparenca.html":"/en/transparency.html",
       "/komuniteti/bashkohu.html":"/en/join.html",
-      "/en/":"/",
+      "/en":"/",
       "/en/territories/":"/territori/",
       "/en/observatory.html":"/observatori.html",
       "/en/requests.html":"/kerkesa.html",
