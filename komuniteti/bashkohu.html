@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sq">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bëhu pjesë e komunitetit | E Ardhmja e Përbashkët</title>
+<meta name="description" content="Bëhu pjesë e rrjetit të qytetarëve që mbështesin transparencën, peticionet dhe nismat për territorin e Patos-Marinzës.">
+<meta name="theme-color" content="#102019"><meta name="robots" content="index,follow">
+<link rel="canonical" href="https://eardhmjaeperbashket.github.io/komuniteti/bashkohu.html">
+<link rel="icon" href="../simboli-e-ardhmja.png"><link rel="stylesheet" href="../style.css">
+<style>
+.join-wrap{max-width:760px}.join-card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:clamp(20px,4vw,36px)}.join-form label{display:block;font-weight:750;margin:14px 0 5px}.join-form input,.join-form select{width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#fff;color:var(--ink);font:inherit}.join-form .check{display:flex;align-items:flex-start;gap:10px;font-weight:500}.join-form .check input{width:auto;margin-top:7px}.join-note{padding:16px;background:#e9eddf;border-left:4px solid var(--leaf);margin:18px 0}.join-message{min-height:24px}.join-form button:disabled{opacity:.6;cursor:wait}
+</style>
+<script src="../community-config.js"></script><script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Kalo te përmbajtja</a>
+<header class="site-header"><div class="wrap header-inner"><a class="brand" href="../index.html"><img src="../simboli-e-ardhmja.png" alt="" width="48" height="48"><span>E Ardhmja e Përbashkët<small>Nismë qytetare e pavarur</small></span></a><button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav class="nav" id="site-nav" aria-label="Navigimi kryesor"><a href="../territori/">Territori</a><a href="../observatori.html">Observatori</a><a href="../kerkesa.html">Kërkesat</a><a href="../komuniteti.html">Komuniteti</a><a href="../manifesti.html">Manifesti</a><a href="../transparenca.html">Transparenca</a><a href="../../en/join.html" lang="en">EN</a></nav></div></header>
+<main id="main"><section class="hero"><div class="wrap"><p class="eyebrow">Pjesëmarrje qytetare</p><h1>Bëhu pjesë e komunitetit.</h1><p>Qëndro në kontakt me E Ardhmja e Përbashkët dhe merr njoftime për peticione, fushata, takime dhe iniciativa që lidhen me të ardhmen e territorit tonë.</p></div></section>
+<section class="section"><div class="wrap join-wrap"><div class="join-card"><h2>Regjistro interesin për të mbështetur nismën</h2><p class="muted">Plotësimi i formularit është vullnetar dhe falas. Nuk krijon anëtarësi në një shoqatë të regjistruar dhe nuk të detyron të marrësh pjesë në çdo aktivitet.</p>
+<div class="join-note"><strong>Pse po e mbledhim këtë informacion?</strong><p>Që të mund të kontaktojmë qytetarët që dëshirojnë të informohen ose të përfshihen në iniciativa, për shembull peticione dhe kërkesa kolektive. Të dhënat nuk publikohen dhe nuk shiten.</p></div>
+<form id="supporter-form" class="join-form">
+<label for="full-name">Emri dhe mbiemri</label><input id="full-name" name="fullName" autocomplete="name" maxlength="100" required>
+<label for="locality">Fshati / vendbanimi</label><input id="locality" name="locality" autocomplete="address-level2" maxlength="100" required placeholder="P.sh. Belinë, Zharrëz, Patos">
+<label for="email">Email</label><input id="email" name="email" type="email" autocomplete="email" maxlength="254" required>
+<label for="phone">Telefon / WhatsApp (opsional)</label><input id="phone" name="phone" type="tel" autocomplete="tel" maxlength="40">
+<label for="preferred-contact">Si preferon të të kontaktojmë?</label><select id="preferred-contact" name="preferredContact"><option value="email">Email</option><option value="whatsapp">WhatsApp</option></select>
+<label class="check"><input id="consent" type="checkbox" required><span>Pranoj që E Ardhmja e Përbashkët të ruajë këto të dhëna dhe të më kontaktojë me informacione për aktivitetet, peticionet, fushatat dhe iniciativat qytetare. E kuptoj se mund të kërkoj çregjistrimin ose fshirjen e të dhënave në çdo kohë.</span></label>
+<p class="muted">Nëse zgjedh WhatsApp, duhet të plotësosh edhe numrin e telefonit. Do të përdorim të dhënat vetëm për qëllimin e përshkruar këtu.</p>
+<div id="supporter-turnstile"></div><button class="btn primary" id="supporter-submit" type="submit">Bëhu pjesë</button><p id="supporter-message" class="muted join-message" role="status" aria-live="polite"></p>
+</form><p class="muted">Për pyetje ose për të kërkuar çregjistrim/fshirje, shkruaj te <a href="mailto:eardhmjaeperbashket@gmail.com?subject=Mb%C3%ABshtet%C3%ABsit%20-%20privat%C3%ABsia">eardhmjaeperbashket@gmail.com</a>. Lexo edhe <a href="../transparenca.html">parimet e transparencës</a>.</p></div></div></section></main>
+<footer class="footer"><div class="wrap footer-inner"><span>E ARDHMJA E PËRBASHKËT · Nismë qytetare e pavarur dhe joformale.</span><span><a href="../transparenca.html">Transparenca</a> · <a href="../index.html">Kryefaqja</a></span></div></footer>
+<script>
+(()=>{const config=window.EAP_COMMUNITY_CONFIG||{},api=(config.apiBase||"").replace(/\/$/,""),form=document.getElementById("supporter-form"),message=document.getElementById("supporter-message"),submit=document.getElementById("supporter-submit"),contact=document.getElementById("preferred-contact"),phone=document.getElementById("phone");let widget=null,token="";
+contact.addEventListener("change",()=>{phone.required=contact.value==="whatsapp";});
+function mount(){if(window.turnstile&&config.turnstileSiteKey&&!config.turnstileSiteKey.includes("REPLACE")&&widget===null){widget=window.turnstile.render("#supporter-turnstile",{sitekey:config.turnstileSiteKey,callback:t=>token=t,"expired-callback":()=>token=""});}}
+window.addEventListener("load",mount);setTimeout(mount,1200);
+form.addEventListener("submit",async e=>{e.preventDefault();if(!api){message.textContent="Shërbimi nuk është konfiguruar.";return;}if(contact.value==="whatsapp"&&!phone.value.trim()){message.textContent="Vendos numrin e telefonit për kontakt në WhatsApp.";return;}if(!token){message.textContent="Plotëso kontrollin antispam.";return;}const data=Object.fromEntries(new FormData(form).entries());data.consent=document.getElementById("consent").checked;data.turnstileToken=token;submit.disabled=true;message.textContent="Duke dërguar…";try{const r=await fetch(api+"/api/members",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify(data)}),result=await r.json();if(!r.ok)throw new Error(result.error||"Regjistrimi nuk u krye.");form.reset();phone.required=false;if(window.turnstile&&widget!==null){window.turnstile.reset(widget);token="";}message.textContent="Faleminderit! Regjistrimi yt u mor."; }catch(err){message.textContent=err.message;}finally{submit.disabled=false;}});
+const menu=document.querySelector(".menu-toggle"),nav=document.querySelector(".nav");if(menu&&nav)menu.addEventListener("click",()=>{const open=menu.getAttribute("aria-expanded")!=="true";menu.setAttribute("aria-expanded",String(open));nav.classList.toggle("open",open);});
+})();
+</script></body></html>
