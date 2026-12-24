@@ -1,4 +1,14 @@
 (()=> {
+  // Cloudflare Web Analytics: load on every public page that includes this shared script.
+  if (!document.querySelector('script[data-eap-cloudflare-analytics]')) {
+    const analytics = document.createElement("script");
+    analytics.type = "module";
+    analytics.src = "https://static.cloudflareinsights.com/beacon.min.js";
+    analytics.setAttribute("data-cf-beacon", JSON.stringify({ token: "76a9f4543b874aa8a258598233e41c0e" }));
+    analytics.setAttribute("data-eap-cloudflare-analytics", "");
+    document.head.append(analytics);
+  }
+
   const english=(document.documentElement.lang||"").toLowerCase().startsWith("en");
   const root=english?"/en": "";
   const nav=document.querySelector(".nav, .home-nav");
