@@ -79,14 +79,14 @@ async function handle(request, env) {
     if (declaredLength > 12000) return json({ error: "Kërkesa është shumë e madhe." }, 413, cors);
     let body;
     try { body = await request.json(); } catch { return json({ error: "Të dhënat nuk janë të vlefshme." }, 400, cors); }
-    const fullName = String(body.fullName || "").trim().replace(/\\s+/g, " ");
+    const fullName = String(body.fullName || "").trim().replace(/\s+/g, " ");
     const locality = String(body.locality || "").trim();
     const email = String(body.email || "").trim().toLowerCase();
     const phone = String(body.phone || "").trim();
     const preferredContact = String(body.preferredContact || "email");
     const consent = body.consent === true;
     const token = String(body.turnstileToken || "");
-    const emailValid = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) && email.length <= 254;
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
     if (fullName.length < 2 || fullName.length > 100 || locality.length < 2 || locality.length > 100 ||
         !emailValid || phone.length > 40 || !["email", "whatsapp"].includes(preferredContact) || !consent) {
       return json({ error: "Kontrollo emrin, vendbanimin, email-in dhe pëlqimin." }, 400, cors);
@@ -182,7 +182,7 @@ async function handle(request, env) {
       return json({ supporters: result.results }, 200, cors);
     }
 
-    const supporterMatch = url.pathname.match(/^\\/api\\/admin\\/members\\/(\\d+)$/);
+    const supporterMatch = url.pathname.match(/^\/api\/admin\/members\/(\d+)$/);
     if (supporterMatch && request.method === "PATCH") {
       let body;
       try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, cors); }
