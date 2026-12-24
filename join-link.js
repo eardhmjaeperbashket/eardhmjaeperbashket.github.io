@@ -7,7 +7,7 @@
     : [["Kryefaqja","/"],["Territori","/territori/"],["Observatori","/observatori.html"],["Kërkesat","/kerkesa.html"],["Komuniteti","/komuniteti.html"],["Manifesti","/manifesti.html"],["Transparenca","/transparenca.html"],["Bëhu pjesë","/komuniteti/bashkohu.html"]];
   if(nav){
     const langLabel=english?"SQ":"EN";
-    const path=location.pathname.replace(/index\\.html$/, "").replace(/\\/$/, "") || "/";
+    const path=location.pathname.replace(/index\.html$/, "").replace(/\/$/, "") || "/";
     const equivalents={
       "/":"/en/",
       "/territori":"/en/territories/",
@@ -18,7 +18,7 @@
       "/transparenca.html":"/en/transparency.html",
       "/komuniteti/bashkohu.html":"/en/join.html",
       "/en":"/",
-      "/en/territories/":"/territori/",
+      "/en/territories":"/territori/",
       "/en/observatory.html":"/observatori.html",
       "/en/requests.html":"/kerkesa.html",
       "/en/community.html":"/komuniteti.html",
@@ -27,8 +27,8 @@
       "/en/join.html":"/komuniteti/bashkohu.html"
     };
     const territoryMatch=path.match(english
-      ? /^\\/en\\/territories\\/([a-z0-9-]+)$/
-      : /^\\/territori\\/([a-z0-9-]+)$/);
+      ? /^\/en\/territories\/([a-z0-9-]+)$/
+      : /^\/territori\/([a-z0-9-]+)$/);
     let langHref=equivalents[path];
     if(!langHref && territoryMatch){
       langHref=english
