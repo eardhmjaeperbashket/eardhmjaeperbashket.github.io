@@ -1,5 +1,6 @@
 const MAX_UPLOAD_BYTES = 5 * 1024 * 1024;
 const ALLOWED_TYPES = new Set(["image/jpeg", "image/png", "image/webp", "application/pdf"]);
+const SUPPORTER_CONSENT_VERSION = "2026-12-24-v1";
 const CATEGORIES = new Set([
   "Erë gazi ose tym", "Djegie gazi (flaring)", "Ujë",
   "Tokë", "Mbetje ose derdhje", "Zhurmë ose dridhje", "Tjetër"
@@ -14,7 +15,7 @@ function json(data, status = 200, headers = {}) {
 function corsHeaders(origin) {
   return {
     "access-control-allow-origin": origin,
-    "access-control-allow-methods": "GET, POST, PATCH, OPTIONS",
+    "access-control-allow-methods": "GET, POST, PATCH, DELETE, OPTIONS",
     "access-control-allow-headers": "content-type, authorization",
     "access-control-max-age": "86400",
     "vary": "Origin"
@@ -42,7 +43,7 @@ async function verifyTurnstile(token, secret) {
   });
   if (!response.ok) return false;
   const result = await response.json();
-  return result.success === true;
+  return result.success === true && result.hostname === "eardhmjaeperbashket.github.io";
 }
 async function validFile(file) {
   if (!file || file.size === 0) return false;
@@ -71,6 +72,35 @@ async function handle(request, env) {
   if (request.method === "OPTIONS") return new Response(null, { status: 204, headers: cors });
   if (url.pathname === "/api/health" && request.method === "GET") {
     return json({ ok: true, service: "community-api", adminAuthConfigured: Boolean(env.ADMIN_API_TOKEN) }, 200, cors);
+  }
+
+  if (url.pathname === "/api/members" && request.method === "POST") {
+    const declaredLength = Number(request.headers.get("content-length") || 0);
+    if (declaredLength > 12000) return json({ error: "Kërkesa është shumë e madhe." }, 413, cors);
+    let body;
+    try { body = await request.json(); } catch { return json({ error: "Të dhënat nuk janë të vlefshme." }, 400, cors); }
+    const fullName = String(body.fullName || "").trim().replace(/\s+/g, " ");
+    const locality = String(body.locality || "").trim();
+    const email = String(body.email || "").trim().toLowerCase();
+    const phone = String(body.phone || "").trim();
+    const preferredContact = String(body.preferredContact || "email");
+    const consent = body.consent === true;
+    const token = String(body.turnstileToken || "");
+    const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254;
+    if (fullName.length < 2 || fullName.length > 100 || locality.length < 2 || locality.length > 100 ||
+        !emailValid || phone.length > 40 || !["email", "whatsapp"].includes(preferredContact) || !consent) {
+      return json({ error: "Kontrollo emrin, vendbanimin, email-in dhe pëlqimin." }, 400, cors);
+    }
+    if (preferredContact === "whatsapp" && phone.length < 5) {
+      return json({ error: "Për kontakt në WhatsApp duhet të vendosësh numrin e telefonit." }, 400, cors);
+    }
+    if (!await verifyTurnstile(token, env.TURNSTILE_SECRET)) {
+      return json({ error: "Kontrolli antispam nuk u përfundua. Provo përsëri." }, 400, cors);
+    }
+    await env.DB.prepare(
+      "INSERT INTO supporters (full_name, locality, email, phone, preferred_contact, consent_text_version, consented_at, status) VALUES (?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), 'active') ON CONFLICT(email) DO UPDATE SET full_name = excluded.full_name, locality = excluded.locality, phone = excluded.phone, preferred_contact = excluded.preferred_contact, consent_text_version = excluded.consent_text_version, consented_at = excluded.consented_at, status = 'active', updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
+    ).bind(fullName, locality, email, phone || null, preferredContact, SUPPORTER_CONSENT_VERSION).run();
+    return json({ ok: true, message: "Regjistrimi u mor. Faleminderit që mbështet nismën." }, 201, cors);
   }
 
   if (url.pathname === "/api/reports" && request.method === "GET") {
@@ -141,6 +171,34 @@ async function handle(request, env) {
 
   if (url.pathname.startsWith("/api/admin/")) {
     if (!await requireAdmin(request, env)) return json({ error: "Access denied" }, 401, cors);
+
+    if (url.pathname === "/api/admin/members" && request.method === "GET") {
+      const status = url.searchParams.get("status") || "active";
+      if (!["active", "unsubscribed", "all"].includes(status)) return json({ error: "Invalid status" }, 400, cors);
+      const query = status === "all"
+        ? "SELECT id, full_name, locality, email, phone, preferred_contact, consent_text_version, consented_at, status, created_at, updated_at FROM supporters ORDER BY created_at DESC LIMIT 2000"
+        : "SELECT id, full_name, locality, email, phone, preferred_contact, consent_text_version, consented_at, status, created_at, updated_at FROM supporters WHERE status = ? ORDER BY created_at DESC LIMIT 2000";
+      const result = status === "all" ? await env.DB.prepare(query).all() : await env.DB.prepare(query).bind(status).all();
+      return json({ supporters: result.results }, 200, cors);
+    }
+
+    const supporterMatch = url.pathname.match(/^\/api\/admin\/members\/(\d+)$/);
+    if (supporterMatch && request.method === "PATCH") {
+      let body;
+      try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, cors); }
+      if (!["active", "unsubscribed"].includes(body.status)) return json({ error: "Invalid status" }, 400, cors);
+      const result = await env.DB.prepare(
+        "UPDATE supporters SET status = ?, updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?"
+      ).bind(body.status, supporterMatch[1]).run();
+      if (!result.meta.changes) return json({ error: "Supporter not found" }, 404, cors);
+      return json({ ok: true }, 200, cors);
+    }
+
+    if (supporterMatch && request.method === "DELETE") {
+      const result = await env.DB.prepare("DELETE FROM supporters WHERE id = ?").bind(supporterMatch[1]).run();
+      if (!result.meta.changes) return json({ error: "Supporter not found" }, 404, cors);
+      return json({ ok: true }, 200, cors);
+    }
 
     if (url.pathname === "/api/admin/reports" && request.method === "GET") {
       const status = url.searchParams.get("status") || "pending";

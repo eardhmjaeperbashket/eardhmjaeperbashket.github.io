@@ -123,4 +123,14 @@
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/community-guide.html</loc>
   </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/komuniteti/bashkohu.html</loc>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/komuniteti/bashkohu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/join.html"/>
+  </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/en/join.html</loc>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/komuniteti/bashkohu.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/join.html"/>
+  </url>
 </urlset>
