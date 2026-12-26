@@ -139,4 +139,16 @@
     <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/komuniteti/bashkohu.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/join.html"/>
   </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/territori/verbas/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/territori/verbas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/territories/verbas/"/>
+  </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/en/territories/verbas/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/territori/verbas/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/territories/verbas/"/>
+  </url>
 </urlset>
