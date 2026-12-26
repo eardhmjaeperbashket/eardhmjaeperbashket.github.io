@@ -126,34 +126,54 @@
   </url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/observatori.html</loc>
-  </url>
+  
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/observatori.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/observatory.html"/></url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/kerkesa.html</loc>
-  </url>
+  
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/kerkesa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/request.html"/></url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/komuniteti.html</loc>
-  </url>
+  
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/komuniteti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/community.html"/></url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/manifesti.html</loc>
-  </url>
+  
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/manifesti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/manifesto.html"/></url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/transparenca.html</loc>
-  </url>
+  
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/transparenca.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/transparency.html"/></url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/observatory.html</loc>
-  </url>
+  
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/observatori.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/observatory.html"/></url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/request.html</loc>
-  </url>
+  
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/kerkesa.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/request.html"/></url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/community.html</loc>
-  </url>
+  
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/komuniteti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/community.html"/></url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/manifesto.html</loc>
-  </url>
+  
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/manifesti.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/manifesto.html"/></url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/transparency.html</loc>
-  </url>
+  
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/transparenca.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/transparency.html"/></url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/community-guide.html</loc>
   </url>
@@ -190,5 +210,8 @@
     <lastmod>2026-12-26</lastmod>
     <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/territori/frasher/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/territories/frasher/"/>
+  </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/en/requests.html</loc>
   </url>
 </urlset>
