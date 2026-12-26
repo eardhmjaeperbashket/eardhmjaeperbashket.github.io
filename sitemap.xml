@@ -151,4 +151,16 @@
     <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/territori/verbas/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/territories/verbas/"/>
   </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/territori/frasher/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/territori/frasher/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/territories/frasher/"/>
+  </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/en/territories/frasher/</loc>
+    <lastmod>2026-12-26</lastmod>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/territori/frasher/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/territories/frasher/"/>
+  </url>
 </urlset>
