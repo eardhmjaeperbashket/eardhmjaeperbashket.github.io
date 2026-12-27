@@ -22,7 +22,8 @@
     "/komuniteti/bashkohu.html":"/en/join.html","/en/join.html":"/komuniteti/bashkohu.html",
     "/problemet.html":"/en/problems.html","/en/problems.html":"/problemet.html",
     "/uji-toka.html":"/en/water-and-soil.html","/en/water-and-soil.html":"/uji-toka.html",
-    "/rruget.html":"/en/roads-trucks-and-noise.html","/en/roads-trucks-and-noise.html":"/rruget.html"
+    "/rruget.html":"/en/roads-trucks-and-noise.html","/en/roads-trucks-and-noise.html":"/rruget.html",
+    "/parate.html":"/en/oil-revenues-and-land.html","/en/oil-revenues-and-land.html":"/parate.html"
   };
   const languagePath=()=>{
     if(pagePairs[currentPath])return pagePairs[currentPath];
