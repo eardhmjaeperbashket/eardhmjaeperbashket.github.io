@@ -8,6 +8,8 @@
   };
   const currentPath=normalizePath(location.pathname);
   const isEnglish=(document.documentElement.lang||"").toLowerCase().startsWith("en");
+  const existingLanguageLink=document.querySelector("header .lang");
+  const existingLanguagePath=existingLanguageLink?new URL(existingLanguageLink.getAttribute("href"),location.href).pathname:null;
   const pagePairs={
     "/":"/en/","/en/":"/",
     "/kerkesa.html":"/en/request.html","/en/request.html":"/kerkesa.html",
@@ -22,8 +24,7 @@
     if(pagePairs[currentPath])return pagePairs[currentPath];
     if(currentPath.startsWith("/territori/"))return currentPath.replace("/territori/","/en/territories/");
     if(currentPath.startsWith("/en/territories/"))return currentPath.replace("/en/territories/","/territori/");
-    const oldLanguageLink=document.querySelector("header .lang");
-    return oldLanguageLink?new URL(oldLanguageLink.getAttribute("href"),location.href).pathname:(isEnglish?"/":"/en/");
+    return existingLanguagePath||(isEnglish?"/":"/en/");
   };
   const header=document.querySelector("header.site-header,header.home-header");
   if(header){
@@ -127,7 +128,7 @@
     document.head.append(analytics);
   }
 
-  // Accessible disclosure navigation; links remain authored in each page.
+  // Accessible disclosure navigation for the shared header.
   const toggle=document.querySelector(".menu-toggle");
   const nav=toggle&&document.getElementById(toggle.getAttribute("aria-controls"));
   if(toggle&&nav){
