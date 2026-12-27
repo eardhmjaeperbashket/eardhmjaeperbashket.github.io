@@ -29,6 +29,23 @@
     nav.addEventListener("click",event=>{if(event.target.closest("a"))close();});
   }
 
+  // Mobile quick navigation is shared across every public page.
+  if(!document.querySelector(".mobile-bottom-nav")){
+    const english=(document.documentElement.lang||"").toLowerCase().startsWith("en");
+    const quick=document.createElement("nav");
+    quick.className="mobile-bottom-nav";
+    quick.setAttribute("aria-label",english?"Quick navigation":"Navigim i shpejtë");
+    const links=english?[
+      ["Territories","/en/territories/"],["Register","/en/observatory.html"],["Requests","/en/request.html"],["Report","/en/community.html"]
+    ]:[
+      ["Territori","/territori/"],["Regjistri","/observatori.html"],["Kërkesa","/kerkesa.html"],["Sinjalizo","/komuniteti.html"]
+    ];
+    for(const [label,href] of links){
+      const a=document.createElement("a");a.href=href;a.textContent=label;quick.append(a);
+    }
+    document.body.append(quick);
+  }
+
   // Add a skip link only on pages that do not already provide one.
   const english=(document.documentElement.lang||"").toLowerCase().startsWith("en");
   const main=document.querySelector("main");
