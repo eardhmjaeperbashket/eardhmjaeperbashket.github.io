@@ -48,11 +48,16 @@
 
 
   // Long territorial profiles: create a consistent contents index and collapsible sections.
-  const profilePath=location.pathname.replace(/\\/+$/,"");
-  const profileMatch=profilePath.match(/^\\/(?:en\\/territories|territori)\\/([^/]+)$/);
+  let profilePath=location.pathname;
+  while(profilePath.endsWith("/"))profilePath=profilePath.slice(0,-1);
+  const pathParts=profilePath.split("/").filter(Boolean);
+  const profileSlug=pathParts.length===2&&pathParts[0]==="territori"
+    ?pathParts[1]
+    :pathParts.length===3&&pathParts[0]==="en"&&pathParts[1]==="territories"
+      ?pathParts[2]:"";
   const profileSlugs=["patos","zharrez","beline","sheqishte","verbas","frasher","marinez","kallmi-i-madh","kallmi-i-vogel","jagodine"];
   const profileMain=document.querySelector("main");
-  if(profileMain&&profileMatch&&profileSlugs.includes(profileMatch[1])){
+  if(profileMain&&profileSlugs.includes(profileSlug)){
     const english=(document.documentElement.lang||"").toLowerCase().startsWith("en");
     const hero=profileMain.querySelector(":scope > .hero");
     const sections=[...profileMain.querySelectorAll(":scope > section")].filter(section=>!section.classList.contains("hero"));
@@ -64,10 +69,8 @@
       sequence++;
       let id=heading.id;
       if(!id){
-        const base=(heading.textContent||"section").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"section";
-        id="profil-"+base;
-        let suffix=2;
-        while(document.getElementById(id))id="profil-"+base+"-"+suffix++;
+        id="profile-section-"+sequence;
+        while(document.getElementById(id))id+="-x";
         heading.id=id;
       }
       const parent=heading.parentElement;
@@ -78,8 +81,6 @@
       parent.insertBefore(details,heading);
       details.append(summary);
       summary.append(heading);
-      const eyebrow=summary.previousElementSibling;
-      if(eyebrow&&eyebrow.classList.contains("eyebrow"))details.append(eyebrow);
       while(details.nextSibling)details.append(details.nextSibling);
       parent.append(details);
       entries.push({id,heading:heading.textContent.trim()});
