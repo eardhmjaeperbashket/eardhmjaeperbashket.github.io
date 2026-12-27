@@ -98,9 +98,9 @@ async function handle(request, env) {
       return json({ error: "Kontrolli antispam nuk u përfundua. Provo përsëri." }, 400, cors);
     }
     await env.DB.prepare(
-      "INSERT INTO supporters (full_name, locality, email, phone, preferred_contact, consent_text_version, consented_at, status) VALUES (?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), 'active') ON CONFLICT(email) DO UPDATE SET full_name = excluded.full_name, locality = excluded.locality, phone = excluded.phone, preferred_contact = excluded.preferred_contact, consent_text_version = excluded.consent_text_version, consented_at = excluded.consented_at, status = 'active', updated_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')"
+      "INSERT INTO supporters (full_name, locality, email, phone, preferred_contact, consent_text_version, consented_at, status) VALUES (?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%fZ', 'now'), 'active') ON CONFLICT(email) DO NOTHING"
     ).bind(fullName, locality, email, phone || null, preferredContact, SUPPORTER_CONSENT_VERSION).run();
-    return json({ ok: true, message: "Regjistrimi u mor. Faleminderit që mbështet nismën." }, 201, cors);
+    return json({ ok: true, message: "Kërkesa u mor. Faleminderit." }, 200, cors);
   }
 
   if (url.pathname === "/api/reports" && request.method === "GET") {
