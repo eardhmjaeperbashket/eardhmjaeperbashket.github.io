@@ -19,7 +19,9 @@
     "/privatesia.html":"/en/privacy.html","/en/privacy.html":"/privatesia.html",
     "/transparenca.html":"/en/transparency.html","/en/transparency.html":"/transparenca.html",
     "/territori/":"/en/territories/","/en/territories/":"/territori/",
-    "/komuniteti/bashkohu.html":"/en/join.html","/en/join.html":"/komuniteti/bashkohu.html"
+    "/komuniteti/bashkohu.html":"/en/join.html","/en/join.html":"/komuniteti/bashkohu.html",
+    "/problemet.html":"/en/problems.html","/en/problems.html":"/problemet.html",
+    "/uji-toka.html":"/en/water-and-soil.html","/en/water-and-soil.html":"/uji-toka.html"
   };
   const languagePath=()=>{
     if(pagePairs[currentPath])return pagePairs[currentPath];
@@ -83,6 +85,7 @@
       nav.className="home-nav";
       nav.setAttribute("aria-label",isEnglish?"Main navigation":"Navigimi kryesor");
       const items=isEnglish?[
+        ["Problems","/en/problems.html"],
         ["Territories","/en/territories/"],
         ["Observatory","/en/observatory.html"],
         ["Request template","/en/request.html"],

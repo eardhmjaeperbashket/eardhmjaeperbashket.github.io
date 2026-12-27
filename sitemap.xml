@@ -242,4 +242,19 @@
   <url>
     <loc>https://eardhmjaeperbashket.github.io/punesimi.html</loc>
   </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/en/problems.html</loc>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/problemet.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/problems.html"/>
+  </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/uji-toka.html</loc>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/uji-toka.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/water-and-soil.html"/>
+  </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/en/water-and-soil.html</loc>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/uji-toka.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/water-and-soil.html"/>
+  </url>
 </urlset>
