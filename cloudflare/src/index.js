@@ -133,10 +133,12 @@ async function handle(request, env) {
     const shareLocation = String(form.get("shareLocation") || "");
     const rawLatitude = String(form.get("latitude") || "");
     const rawLongitude = String(form.get("longitude") || "");
-    const latitude = rawLatitude === "" ? null : Number(rawLatitude);
-    const longitude = rawLongitude === "" ? null : Number(rawLongitude);
-    const hasValidCoordinates = Number.isFinite(latitude) && latitude >= -90 && latitude <= 90 &&
-      Number.isFinite(longitude) && longitude >= -180 && longitude <= 180;
+    const parsedLatitude = rawLatitude === "" ? null : Number(rawLatitude);
+    const parsedLongitude = rawLongitude === "" ? null : Number(rawLongitude);
+    const hasValidCoordinates = Number.isFinite(parsedLatitude) && parsedLatitude >= -90 && parsedLatitude <= 90 &&
+      Number.isFinite(parsedLongitude) && parsedLongitude >= -180 && parsedLongitude <= 180;
+    const latitude = hasValidCoordinates ? Number(parsedLatitude.toFixed(3)) : null;
+    const longitude = hasValidCoordinates ? Number(parsedLongitude.toFixed(3)) : null;
     const locationShared = shareLocation === "yes" && hasValidCoordinates;
 
     if (!CATEGORIES.has(category) || area.length < 2 || area.length > 100 ||
