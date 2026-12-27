@@ -214,4 +214,14 @@
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/requests.html</loc>
   </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/privatesia.html</loc>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/privatesia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/privacy.html"/>
+  </url>
+  <url>
+    <loc>https://eardhmjaeperbashket.github.io/en/privacy.html</loc>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/privatesia.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/privacy.html"/>
+  </url>
 </urlset>
