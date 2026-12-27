@@ -228,10 +228,51 @@ async function handle(request, env) {
     if (reviewMatch && request.method === "PATCH") {
       let body;
       try { body = await request.json(); } catch { return json({ error: "Invalid JSON" }, 400, cors); }
-      if (!["needs_info", "approved", "rejected"].includes(body.status)) return json({ error: "Invalid status" }, 400, cors);
-      const result = await env.DB.prepare(
-        "UPDATE reports SET status = ?, reviewed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now') WHERE id = ?"
-      ).bind(body.status, reviewMatch[1]).run();
+      if (!body || typeof body !== "object" || Array.isArray(body)) return json({ error: "Invalid request" }, 400, cors);
+      const hasArea = Object.prototype.hasOwnProperty.call(body, "area");
+      const hasDescription = Object.prototype.hasOwnProperty.call(body, "description");
+      const hasStatus = Object.prototype.hasOwnProperty.call(body, "status");
+      if (!hasArea && !hasDescription && !hasStatus) return json({ error: "No changes provided" }, 400, cors);
+      const current = await env.DB.prepare("SELECT status FROM reports WHERE id = ?").bind(reviewMatch[1]).first();
+      if (!current) return json({ error: "Report not found" }, 404, cors);
+      if ((hasArea || hasDescription) && (current.status === "approved" || (hasStatus && body.status === "approved"))) {
+        return json({ error: "Published reports cannot be edited. Change the status before editing." }, 409, cors);
+      }
+      const updates = [];
+      const values = [];
+      if (hasArea) {
+        const area = typeof body.area === "string" ? body.area.trim() : "";
+        if (area.length < 2 || area.length > 100) return json({ error: "Area must contain 2 to 100 characters." }, 400, cors);
+        updates.push("area = ?");
+        values.push(area);
+      }
+      if (hasDescription) {
+        const description = typeof body.description === "string" ? body.description.trim() : "";
+        if (description.length < 20 || description.length > 3000) return json({ error: "Description must contain 20 to 3000 characters." }, 400, cors);
+        updates.push("description = ?");
+        values.push(description);
+      }
+      if (hasStatus) {
+        if (!["needs_info", "approved", "rejected"].includes(body.status)) return json({ error: "Invalid status" }, 400, cors);
+        updates.push("status = ?");
+        values.push(body.status);
+        updates.push("reviewed_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now')");
+      }
+      const result = await env.DB.prepare("UPDATE reports SET " + updates.join(", ") + " WHERE id = ?").bind(...values, reviewMatch[1]).run();
+      if (!result.meta.changes) return json({ error: "Report not found" }, 404, cors);
+      return json({ ok: true }, 200, cors);
+    }
+
+    if (reviewMatch && request.method === "DELETE") {
+      const row = await env.DB.prepare("SELECT attachment_key FROM reports WHERE id = ?").bind(reviewMatch[1]).first();
+      if (!row) return json({ error: "Report not found" }, 404, cors);
+      if (row.attachment_key) {
+        if (!env.UPLOADS || typeof env.UPLOADS.delete !== "function") {
+          return json({ error: "Attachment storage is not configured; report was not deleted." }, 503, cors);
+        }
+        await env.UPLOADS.delete(row.attachment_key);
+      }
+      const result = await env.DB.prepare("DELETE FROM reports WHERE id = ?").bind(reviewMatch[1]).run();
       if (!result.meta.changes) return json({ error: "Report not found" }, 404, cors);
       return json({ ok: true }, 200, cors);
     }
