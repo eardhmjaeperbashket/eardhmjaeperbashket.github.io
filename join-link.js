@@ -7,7 +7,7 @@
     return path||"/";
   };
   const currentPath=normalizePath(location.pathname);
-  const english=(document.documentElement.lang||"").toLowerCase().startsWith("en");
+  const isEnglish=(document.documentElement.lang||"").toLowerCase().startsWith("en");
   const pagePairs={
     "/":"/en/","/en/":"/",
     "/kerkesa.html":"/en/request.html","/en/request.html":"/kerkesa.html",
@@ -23,7 +23,7 @@
     if(currentPath.startsWith("/territori/"))return currentPath.replace("/territori/","/en/territories/");
     if(currentPath.startsWith("/en/territories/"))return currentPath.replace("/en/territories/","/territori/");
     const oldLanguageLink=document.querySelector("header .lang");
-    return oldLanguageLink?new URL(oldLanguageLink.getAttribute("href"),location.href).pathname:(english?"/":"/en/");
+    return oldLanguageLink?new URL(oldLanguageLink.getAttribute("href"),location.href).pathname:(isEnglish?"/":"/en/");
   };
   const header=document.querySelector("header.site-header,header.home-header");
   if(header){
@@ -33,8 +33,8 @@
     const brand=header.querySelector(".brand,.home-brand");
     if(brand){
       brand.className="home-brand";
-      brand.href=english?"/en/":"/";
-      brand.setAttribute("aria-label",english?"E Ardhmja e Përbashkët – Home":"E Ardhmja e Përbashkët – Kryefaqja");
+      brand.href=isEnglish?"/en/":"/";
+      brand.setAttribute("aria-label",isEnglish?"E Ardhmja e Përbashkët – Home":"E Ardhmja e Përbashkët – Kryefaqja");
       let logo=brand.querySelector("img");
       if(!logo){
         logo=document.createElement("img");
@@ -43,19 +43,24 @@
       }
       logo.src="/simboli-e-ardhmja.png";
       logo.width=78;logo.height=44;
-      let name=brand.querySelector("span");
+      let name=brand.querySelector(":scope > span");
+      let existingTitle="";
       if(!name){
         name=document.createElement("span");
-        const small=brand.querySelector("small");
-        brand.querySelectorAll(":scope > :not(img):not(small)").forEach(node=>name.append(node));
+        const textNodes=[...brand.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim());
+        existingTitle=textNodes.map(node=>node.textContent.trim()).join(" ");
+        textNodes.forEach(node=>node.remove());
+        const small=brand.querySelector(":scope > small");
         if(small)name.append(small);
         brand.append(name);
       }
       const small=name.querySelector("small");
-      const subtitle=small?.textContent.trim()||(english?"Independent civic initiative":"Nismë qytetare e pavarur");
+      const textTitle=[...name.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim()).map(node=>node.textContent.trim()).join(" ");
+      const subtitle=small?.textContent.trim()||(isEnglish?"Independent civic initiative":"Nismë qytetare e pavarur");
+      const title=textTitle||existingTitle||"E Ardhmja e Përbashkët";
       name.replaceChildren();
       const strong=document.createElement("strong");
-      strong.textContent="E Ardhmja e Përbashkët";
+      strong.textContent=title;
       const smallLabel=document.createElement("small");
       smallLabel.textContent=subtitle;
       name.append(strong,smallLabel);
@@ -67,8 +72,8 @@
       toggle.setAttribute("aria-expanded","false");
       nav.id="primary-navigation";
       nav.className="home-nav";
-      nav.setAttribute("aria-label",english?"Main navigation":"Navigimi kryesor");
-      const items=english?[
+      nav.setAttribute("aria-label",isEnglish?"Main navigation":"Navigimi kryesor");
+      const items=isEnglish?[
         ["Territories","/en/territories/"],
         ["Observatory","/en/observatory.html"],
         ["Request template","/en/request.html"],
@@ -88,19 +93,19 @@
         const link=document.createElement("a");
         link.href=href;link.textContent=label;
         const targetPath=normalizePath(new URL(href,location.origin).pathname);
-        if(activePath===targetPath||(href===(english?"/en/territories/":"/territori/")&&currentPath.includes(english?"/territories/":"/territori/")))link.setAttribute("aria-current","page");
+        if(activePath===targetPath||(href===(isEnglish?"/en/territories/":"/territori/")&&currentPath.includes(isEnglish?"/territories/":"/territori/")))link.setAttribute("aria-current","page");
         nav.append(link);
       }
       const language=document.createElement("a");
       language.className="lang home-language";
       language.href=languagePath();
-      language.lang=english?"sq":"en";
-      language.textContent=english?"SQ":"EN";
+      language.lang=isEnglish?"sq":"en";
+      language.textContent=isEnglish?"SQ":"EN";
       nav.append(language);
       const cta=document.createElement("a");
       cta.className="nav-cta";
-      cta.href=english?"/en/community.html":"/komuniteti.html";
-      cta.textContent=english?"Send a report":"Dërgo sinjalizim";
+      cta.href=isEnglish?"/en/community.html":"/komuniteti.html";
+      cta.textContent=isEnglish?"Send a report":"Dërgo sinjalizim";
       nav.append(cta);
     }
   }
