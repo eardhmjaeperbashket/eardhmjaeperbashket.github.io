@@ -65,9 +65,16 @@
       smallLabel.textContent=subtitle;
       name.append(strong,smallLabel);
     }
-    const toggle=header.querySelector(".menu-toggle");
+    let toggle=header.querySelector(".menu-toggle");
     const nav=header.querySelector(".nav,.home-nav");
-    if(toggle&&nav){
+    if(nav){
+      if(!toggle){
+        toggle=document.createElement("button");
+        toggle.className="menu-toggle";
+        toggle.type="button";
+        toggle.textContent="Menu";
+        nav.before(toggle);
+      }
       toggle.setAttribute("aria-controls","primary-navigation");
       toggle.setAttribute("aria-expanded","false");
       nav.id="primary-navigation";
