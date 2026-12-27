@@ -120,6 +120,9 @@ async function handle(request, env) {
     const category = String(form.get("category") || "").trim();
     const area = String(form.get("area") || "").trim();
     const description = String(form.get("description") || "").trim();
+    if (/\[[^\]]+\]/.test(description)) {
+      return json({ error: "Replace all template placeholders in the description before submitting." }, 400, cors);
+    }
     const eventDate = validDate(String(form.get("eventDate") || ""));
     const consent = form.get("publicationConsent") === "yes";
     const turnstileToken = String(form.get("turnstileToken") || "");
