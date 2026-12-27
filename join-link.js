@@ -1,4 +1,124 @@
 (()=>{
+  // One shared header for every public page. Page-specific content stays untouched.
+  const normalizePath=value=>{
+    let path=value||"/";
+    if(path.endsWith("/index.html"))path=path.slice(0,-10);
+    if(!path.startsWith("/"))path="/"+path;
+    return path||"/";
+  };
+  const currentPath=normalizePath(location.pathname);
+  const isEnglish=(document.documentElement.lang||"").toLowerCase().startsWith("en");
+  const existingLanguageLink=document.querySelector("header .lang");
+  const existingLanguagePath=existingLanguageLink?new URL(existingLanguageLink.getAttribute("href"),location.href).pathname:null;
+  const pagePairs={
+    "/":"/en/","/en/":"/",
+    "/kerkesa.html":"/en/request.html","/en/request.html":"/kerkesa.html",
+    "/komuniteti.html":"/en/community.html","/en/community.html":"/komuniteti.html",
+    "/observatori.html":"/en/observatory.html","/en/observatory.html":"/observatori.html",
+    "/manifesti.html":"/en/manifesto.html","/en/manifesto.html":"/manifesti.html",
+    "/privatesia.html":"/en/privacy.html","/en/privacy.html":"/privatesia.html",
+    "/transparenca.html":"/en/transparency.html","/en/transparency.html":"/transparenca.html",
+    "/territori/":"/en/territories/","/en/territories/":"/territori/",
+    "/komuniteti/bashkohu.html":"/en/join.html","/en/join.html":"/komuniteti/bashkohu.html"
+  };
+  const languagePath=()=>{
+    if(pagePairs[currentPath])return pagePairs[currentPath];
+    if(currentPath.startsWith("/territori/"))return currentPath.replace("/territori/","/en/territories/");
+    if(currentPath.startsWith("/en/territories/"))return currentPath.replace("/en/territories/","/territori/");
+    return existingLanguagePath||(isEnglish?"/":"/en/");
+  };
+  const header=document.querySelector("header.site-header,header.home-header");
+  if(header){
+    header.className="home-header";
+    const inner=header.querySelector(".header-inner,.home-header-inner")||header.firstElementChild;
+    if(inner)inner.className="home-shell home-header-inner";
+    const brand=header.querySelector(".brand,.home-brand");
+    if(brand){
+      brand.className="home-brand";
+      brand.href=isEnglish?"/en/":"/";
+      brand.setAttribute("aria-label",isEnglish?"E Ardhmja e Përbashkët – Home":"E Ardhmja e Përbashkët – Kryefaqja");
+      let logo=brand.querySelector("img");
+      if(!logo){
+        logo=document.createElement("img");
+        logo.alt="";
+        brand.prepend(logo);
+      }
+      logo.src="/simboli-e-ardhmja.png";
+      logo.width=78;logo.height=44;
+      let name=brand.querySelector(":scope > span");
+      let existingTitle="";
+      if(!name){
+        name=document.createElement("span");
+        const textNodes=[...brand.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim());
+        existingTitle=textNodes.map(node=>node.textContent.trim()).join(" ");
+        textNodes.forEach(node=>node.remove());
+        const small=brand.querySelector(":scope > small");
+        if(small)name.append(small);
+        brand.append(name);
+      }
+      const small=name.querySelector("small");
+      const textTitle=[...name.childNodes].filter(node=>node.nodeType===Node.TEXT_NODE&&node.textContent.trim()).map(node=>node.textContent.trim()).join(" ");
+      const subtitle=small?.textContent.trim()||(isEnglish?"Independent civic initiative":"Nismë qytetare e pavarur");
+      const title=textTitle||existingTitle||"E Ardhmja e Përbashkët";
+      name.replaceChildren();
+      const strong=document.createElement("strong");
+      strong.textContent=title;
+      const smallLabel=document.createElement("small");
+      smallLabel.textContent=subtitle;
+      name.append(strong,smallLabel);
+    }
+    let toggle=header.querySelector(".menu-toggle");
+    const nav=header.querySelector(".nav,.home-nav");
+    if(nav){
+      if(!toggle){
+        toggle=document.createElement("button");
+        toggle.className="menu-toggle";
+        toggle.type="button";
+        toggle.textContent="Menu";
+        nav.before(toggle);
+      }
+      toggle.setAttribute("aria-controls","primary-navigation");
+      toggle.setAttribute("aria-expanded","false");
+      nav.id="primary-navigation";
+      nav.className="home-nav";
+      nav.setAttribute("aria-label",isEnglish?"Main navigation":"Navigimi kryesor");
+      const items=isEnglish?[
+        ["Territories","/en/territories/"],
+        ["Observatory","/en/observatory.html"],
+        ["Request template","/en/request.html"],
+        ["Our requests","/en/requests.html"],
+        ["Community","/en/community.html"],
+        ["Manifesto","/en/manifesto.html"]
+      ]:[
+        ["Territori","/territori/"],
+        ["Observatori","/observatori.html"],
+        ["Kërkesat","/kerkesa.html"],
+        ["Komuniteti","/komuniteti.html"],
+        ["Manifesti","/manifesti.html"]
+      ];
+      nav.replaceChildren();
+      const activePath=currentPath.endsWith("/")?currentPath:currentPath;
+      for(const [label,href] of items){
+        const link=document.createElement("a");
+        link.href=href;link.textContent=label;
+        const targetPath=normalizePath(new URL(href,location.origin).pathname);
+        if(activePath===targetPath||(href===(isEnglish?"/en/territories/":"/territori/")&&currentPath.includes(isEnglish?"/territories/":"/territori/")))link.setAttribute("aria-current","page");
+        nav.append(link);
+      }
+      const language=document.createElement("a");
+      language.className="lang home-language";
+      language.href=languagePath();
+      language.lang=isEnglish?"sq":"en";
+      language.textContent=isEnglish?"SQ":"EN";
+      nav.append(language);
+      const cta=document.createElement("a");
+      cta.className="nav-cta";
+      cta.href=isEnglish?"/en/community.html":"/komuniteti.html";
+      cta.textContent=isEnglish?"Send a report":"Dërgo sinjalizim";
+      nav.append(cta);
+    }
+  }
+
   // Cloudflare Web Analytics: preserve the existing site-wide measurement.
   if(!document.querySelector('script[data-eap-cloudflare-analytics]')){
     const analytics=document.createElement("script");
@@ -9,7 +129,7 @@
     document.head.append(analytics);
   }
 
-  // Accessible disclosure navigation; links remain authored in each page.
+  // Accessible disclosure navigation for the shared header.
   const toggle=document.querySelector(".menu-toggle");
   const nav=toggle&&document.getElementById(toggle.getAttribute("aria-controls"));
   if(toggle&&nav){
