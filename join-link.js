@@ -31,4 +31,24 @@
     if(!main.id)main.id="main";
     document.body.insertBefore(skip,document.body.firstChild);
   }
+
+  // Shared public footer contact and privacy links.
+  const footer=document.querySelector("footer.footer, footer.home-footer");
+  if(footer){
+    const target=footer.querySelector(".footer-inner, .home-footer-inner, .wrap")||footer;
+    if(!target.querySelector(".site-footer-contact")){
+      const links=document.createElement("span");
+      links.className="site-footer-contact";
+      links.append(document.createTextNode(" · "));
+      const contact=document.createElement("a");
+      contact.href="mailto:eardhmjaeperbashket@gmail.com";
+      contact.textContent=english?"Contact":"Kontakti";
+      links.append(contact,document.createTextNode(" · "));
+      const privacy=document.createElement("a");
+      privacy.href=english?"/en/privacy.html":"/privatesia.html";
+      privacy.textContent=english?"Privacy":"Privatësia";
+      links.append(privacy);
+      target.append(links);
+    }
+  }
 })();
