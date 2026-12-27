@@ -18,7 +18,8 @@
     "/manifesti.html":"/en/manifesto.html","/en/manifesto.html":"/manifesti.html",
     "/privatesia.html":"/en/privacy.html","/en/privacy.html":"/privatesia.html",
     "/transparenca.html":"/en/transparency.html","/en/transparency.html":"/transparenca.html",
-    "/territori/":"/en/territories/","/en/territories/":"/territori/"
+    "/territori/":"/en/territories/","/en/territories/":"/territori/",
+    "/komuniteti/bashkohu.html":"/en/join.html","/en/join.html":"/komuniteti/bashkohu.html"
   };
   const languagePath=()=>{
     if(pagePairs[currentPath])return pagePairs[currentPath];
