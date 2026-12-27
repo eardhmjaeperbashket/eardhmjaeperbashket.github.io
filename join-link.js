@@ -24,7 +24,7 @@
     "/uji-toka.html":"/en/water-and-soil.html","/en/water-and-soil.html":"/uji-toka.html",
     "/rruget.html":"/en/roads-trucks-and-noise.html","/en/roads-trucks-and-noise.html":"/rruget.html",
     "/parate.html":"/en/oil-revenues-and-land.html","/en/oil-revenues-and-land.html":"/parate.html",
-    "/punesimi.html":"/en/employment-and-respect-for-the-community.html","/en/employment-and-respect-for-the-community.html":"/punesimi.html"
+    "/punesimi.html":"/en/employment-and-respect-for-the-community.html","/en/employment-and-respect-for-the-community.html":"/punesimi.html",\n    "/ajri.html":"/en/air-and-health.html","/en/air-and-health.html":"/ajri.html"
   };
   const languagePath=()=>{
     if(pagePairs[currentPath])return pagePairs[currentPath];
