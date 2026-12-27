@@ -363,3 +363,9 @@ button:disabled,.btn:disabled{cursor:not-allowed}
  .site-header .menu-toggle{display:none}
  .site-header .nav{display:flex}
 }
+
+@media(max-width:620px){
+ body:not(.home-page){padding-bottom:68px}
+ .mobile-bottom-nav{display:grid}
+ .mobile-bottom-nav a{min-height:44px}
+}
