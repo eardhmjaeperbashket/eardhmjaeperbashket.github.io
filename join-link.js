@@ -23,7 +23,8 @@
     "/problemet.html":"/en/problems.html","/en/problems.html":"/problemet.html",
     "/uji-toka.html":"/en/water-and-soil.html","/en/water-and-soil.html":"/uji-toka.html",
     "/rruget.html":"/en/roads-trucks-and-noise.html","/en/roads-trucks-and-noise.html":"/rruget.html",
-    "/parate.html":"/en/oil-revenues-and-land.html","/en/oil-revenues-and-land.html":"/parate.html"
+    "/parate.html":"/en/oil-revenues-and-land.html","/en/oil-revenues-and-land.html":"/parate.html",
+    "/punesimi.html":"/en/employment-and-respect-for-the-community.html","/en/employment-and-respect-for-the-community.html":"/punesimi.html"
   };
   const languagePath=()=>{
     if(pagePairs[currentPath])return pagePairs[currentPath];
