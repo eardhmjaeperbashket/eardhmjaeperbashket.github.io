@@ -46,6 +46,73 @@
     document.body.append(quick);
   }
 
+
+  // Long territorial profiles: create a consistent contents index and collapsible sections.
+  const profilePath=location.pathname.replace(/\\/+$/,"");
+  const profileMatch=profilePath.match(/^\\/(?:en\\/territories|territori)\\/([^/]+)$/);
+  const profileSlugs=["patos","zharrez","beline","sheqishte","verbas","frasher","marinez","kallmi-i-madh","kallmi-i-vogel","jagodine"];
+  const profileMain=document.querySelector("main");
+  if(profileMain&&profileMatch&&profileSlugs.includes(profileMatch[1])){
+    const english=(document.documentElement.lang||"").toLowerCase().startsWith("en");
+    const hero=profileMain.querySelector(":scope > .hero");
+    const sections=[...profileMain.querySelectorAll(":scope > section")].filter(section=>!section.classList.contains("hero"));
+    const entries=[];
+    let sequence=0;
+    for(const section of sections){
+      const heading=section.querySelector("h2");
+      if(!heading)continue;
+      sequence++;
+      let id=heading.id;
+      if(!id){
+        const base=(heading.textContent||"section").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"")||"section";
+        id="profil-"+base;
+        let suffix=2;
+        while(document.getElementById(id))id="profil-"+base+"-"+suffix++;
+        heading.id=id;
+      }
+      const parent=heading.parentElement;
+      const details=document.createElement("details");
+      details.className="profile-accordion";
+      const summary=document.createElement("summary");
+      summary.className="profile-accordion-summary";
+      parent.insertBefore(details,heading);
+      details.append(summary);
+      summary.append(heading);
+      const eyebrow=summary.previousElementSibling;
+      if(eyebrow&&eyebrow.classList.contains("eyebrow"))details.append(eyebrow);
+      while(details.nextSibling)details.append(details.nextSibling);
+      parent.append(details);
+      entries.push({id,heading:heading.textContent.trim()});
+    }
+    if(entries.length){
+      const oldNav=hero&&hero.querySelector(".profile-nav");
+      if(oldNav)oldNav.remove();
+      const index=document.createElement("nav");
+      index.className="profile-index";
+      index.setAttribute("aria-label",english?"On this page":"Përmbajtja e profilit");
+      const title=document.createElement("p");
+      title.className="profile-index-title";
+      title.textContent=english?"On this page":"Në këtë faqe";
+      index.append(title);
+      const list=document.createElement("div");
+      list.className="profile-index-links";
+      for(const entry of entries){
+        const a=document.createElement("a");
+        a.href="#"+entry.id;
+        a.textContent=entry.heading;
+        a.addEventListener("click",()=>{
+          const target=document.getElementById(entry.id);
+          const details=target&&target.closest("details.profile-accordion");
+          if(details)details.open=true;
+        });
+        list.append(a);
+      }
+      index.append(list);
+      if(hero)hero.insertAdjacentElement("afterend",index);
+      else profileMain.insertBefore(index,profileMain.firstChild);
+    }
+  }
+
   // Add a skip link only on pages that do not already provide one.
   const english=(document.documentElement.lang||"").toLowerCase().startsWith("en");
   const main=document.querySelector("main");
