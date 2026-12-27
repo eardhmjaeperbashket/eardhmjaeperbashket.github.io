@@ -455,3 +455,8 @@ body{font-size:17px;line-height:1.58}
   .hero h1,.home-hero h1{font-size:33px}
   .section,.home-intro-section,.home-work-section,.home-areas,.home-register{padding-block:40px}
 }
+
+/* Homepage: readable hero title and five problem cards */
+.home-page .home-hero h1{color:var(--paper)}
+.home-page .home-hero h1 span{color:var(--leaf)}
+@media(min-width:1101px){.home-cards.problem-cards{grid-template-columns:repeat(5,minmax(0,1fr))}}

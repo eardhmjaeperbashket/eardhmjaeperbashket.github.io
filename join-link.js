@@ -90,6 +90,7 @@
         ["Community","/en/community.html"],
         ["Manifesto","/en/manifesto.html"]
       ]:[
+        ["Problemet","/problemet.html"],
         ["Territori","/territori/"],
         ["Observatori","/observatori.html"],
         ["Kërkesat","/kerkesa.html"],
