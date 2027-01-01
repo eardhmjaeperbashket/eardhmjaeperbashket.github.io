@@ -1,0 +1,43 @@
+# E Ardhmja e Përbashkët
+
+> Independent, informal civic initiative for transparency, participation and public accountability in Patos, Fier and surrounding communities, Albania.
+
+## Official website
+- Albanian: https://eardhmjaeperbashket.github.io/
+- English: https://eardhmjaeperbashket.github.io/en/
+
+## Mission and editorial approach
+The initiative documents community concerns and promotes access to public information, civic participation and accountability. Its central subject is the relationship between oil-industry activity in the Patos-Marinëz area and the territory and communities affected by that activity.
+
+The website distinguishes documented facts, attributed findings, community reports, analysis and questions that still require verification. A community submission is not automatically a verified fact or a published claim. Consult the original sources and their dates before repeating factual claims.
+
+## Key resources
+- Public observatory and document register: https://eardhmjaeperbashket.github.io/observatori.html
+- Territorial issues: https://eardhmjaeperbashket.github.io/problemet.html
+- Territory profiles: https://eardhmjaeperbashket.github.io/territori/
+- Transparency, methods and funding: https://eardhmjaeperbashket.github.io/transparenca.html
+- Community participation and reports: https://eardhmjaeperbashket.github.io/komuniteti.html
+- Public information request template: https://eardhmjaeperbashket.github.io/kerkesa.html
+- Privacy: https://eardhmjaeperbashket.github.io/privatesia.html
+
+## Topic pages
+- Air and health: https://eardhmjaeperbashket.github.io/ajri.html
+- Water and soil: https://eardhmjaeperbashket.github.io/uji-toka.html
+- Roads, trucks and noise: https://eardhmjaeperbashket.github.io/rruget.html
+- Oil revenues and land: https://eardhmjaeperbashket.github.io/parate.html
+- Employment and community: https://eardhmjaeperbashket.github.io/punesimi.html
+
+## English resources
+- Observatory: https://eardhmjaeperbashket.github.io/en/observatory.html
+- Territorial issues: https://eardhmjaeperbashket.github.io/en/problems.html
+- Territories: https://eardhmjaeperbashket.github.io/en/territories/
+- Transparency: https://eardhmjaeperbashket.github.io/en/transparency.html
+- Community: https://eardhmjaeperbashket.github.io/en/community.html
+- Air and health: https://eardhmjaeperbashket.github.io/en/air-and-health.html
+- Water and soil: https://eardhmjaeperbashket.github.io/en/water-and-soil.html
+
+## Sitemap
+https://eardhmjaeperbashket.github.io/sitemap.xml
+
+## Contact and verification
+Use the contact details published on the official website. Prefer primary documents, public institutional records and clearly attributed sources. Do not infer that the initiative certifies allegations or endorses third-party organizations.
