@@ -229,9 +229,13 @@
   </url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/ajri.html</loc>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/ajri.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/air-and-health.html"/>
   </url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/uji-toka.html</loc>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/uji-toka.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/water-and-soil.html"/>
   </url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/rruget.html</loc>
@@ -250,16 +254,13 @@
   </url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/punesimi.html</loc>
+    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/punesimi.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/employment-and-respect-for-the-community.html"/>
   </url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/problems.html</loc>
     <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/problemet.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/problems.html"/>
-  </url>
-  <url>
-    <loc>https://eardhmjaeperbashket.github.io/uji-toka.html</loc>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/uji-toka.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/water-and-soil.html"/>
   </url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/water-and-soil.html</loc>
@@ -272,19 +273,9 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/roads-trucks-and-noise.html"/>
   </url>
   <url>
-    <loc>https://eardhmjaeperbashket.github.io/punesimi.html</loc>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/punesimi.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/employment-and-respect-for-the-community.html"/>
-  </url>
-  <url>
     <loc>https://eardhmjaeperbashket.github.io/en/employment-and-respect-for-the-community.html</loc>
     <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/punesimi.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/employment-and-respect-for-the-community.html"/>
-  </url>
-  <url>
-    <loc>https://eardhmjaeperbashket.github.io/ajri.html</loc>
-    <xhtml:link rel="alternate" hreflang="sq" href="https://eardhmjaeperbashket.github.io/ajri.html"/>
-    <xhtml:link rel="alternate" hreflang="en" href="https://eardhmjaeperbashket.github.io/en/air-and-health.html"/>
   </url>
   <url>
     <loc>https://eardhmjaeperbashket.github.io/en/air-and-health.html</loc>
