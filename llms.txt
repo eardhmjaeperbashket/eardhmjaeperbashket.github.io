@@ -36,6 +36,32 @@ The website distinguishes documented facts, attributed findings, community repor
 - Air and health: https://eardhmjaeperbashket.github.io/en/air-and-health.html
 - Water and soil: https://eardhmjaeperbashket.github.io/en/water-and-soil.html
 
+## Individual territorial profiles (Albanian)
+These profiles describe different administrative levels. Patos is a municipality; Zharrëz is an administrative unit; the other entries are localities or villages. Read each page for its own source notes and scope. Do not attribute administrative-unit statistics to an individual village unless the source does so.
+- Patos: https://eardhmjaeperbashket.github.io/territori/patos/
+- Belinë: https://eardhmjaeperbashket.github.io/territori/beline/
+- Zharrëz: https://eardhmjaeperbashket.github.io/territori/zharrez/
+- Sheqishte: https://eardhmjaeperbashket.github.io/territori/sheqishte/
+- Verbas: https://eardhmjaeperbashket.github.io/territori/verbas/
+- Frashër: https://eardhmjaeperbashket.github.io/territori/frasher/
+- Marinëz: https://eardhmjaeperbashket.github.io/territori/marinez/
+- Kallmi i Madh: https://eardhmjaeperbashket.github.io/territori/kallmi-i-madh/
+- Kallmi i Vogël: https://eardhmjaeperbashket.github.io/territori/kallmi-i-vogel/
+- Jagodinë: https://eardhmjaeperbashket.github.io/territori/jagodine/
+- Kallm name clarification: https://eardhmjaeperbashket.github.io/territori/kallm/
+
+## Individual territorial profiles (English)
+- Patos: https://eardhmjaeperbashket.github.io/en/territories/patos/
+- Belinë: https://eardhmjaeperbashket.github.io/en/territories/beline/
+- Zharrëz: https://eardhmjaeperbashket.github.io/en/territories/zharrez/
+- Sheqishte: https://eardhmjaeperbashket.github.io/en/territories/sheqishte/
+- Verbas: https://eardhmjaeperbashket.github.io/en/territories/verbas/
+- Frashër: https://eardhmjaeperbashket.github.io/en/territories/frasher/
+- Marinëz: https://eardhmjaeperbashket.github.io/en/territories/marinez/
+- Kallmi i Madh: https://eardhmjaeperbashket.github.io/en/territories/kallmi-i-madh/
+- Kallmi i Vogël: https://eardhmjaeperbashket.github.io/en/territories/kallmi-i-vogel/
+- Jagodinë: https://eardhmjaeperbashket.github.io/en/territories/jagodine/
+
 ## Sitemap
 https://eardhmjaeperbashket.github.io/sitemap.xml
 
